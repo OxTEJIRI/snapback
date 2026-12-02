@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/docs/index.html" },
+    { "source": "/:path((?!docs/).*)", "destination": "/docs/:path" }
+  ]
+}
