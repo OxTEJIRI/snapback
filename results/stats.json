@@ -1,0 +1,1562 @@
+[
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "3000000000000000000",
+    "gapTx": "0x62851f4372b2eba43081f3e9202c3b90b96cbb7def58585c3bb1cef46f919431",
+    "gapBlock": 66392531,
+    "gapTs": 1796200375,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2380.091064453125,
+      "detected": 4132.21484375,
+      "loop": 6367.5634765625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xbff89cc1a086290b5318a433c049a1b0c04e367a1cb079b24372fab5db977692",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4171.15029212646,
+        "amountOut": 1.581396101875853,
+        "block": 66392537,
+        "chainTs": 1,
+        "wall": 4132.21484375,
+        "blocksAfterGap": 6,
+        "sameChainSeconds": 1.2
+      },
+      "uni": {
+        "tx": "0x94fa46071ac63e2030a6bf0d465e2dd5873e66cbc2cc5fb52d59bbab84343a3e",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.581396101875853,
+        "amountOut": 4300.506035031476,
+        "block": 69347949,
+        "chainTs": 2,
+        "wall": 6367.5634765625
+      }
+    },
+    "runId": 9,
+    "reactTx": "0x2e2bc69cbd08ab3e055056205c5bfb20aeb84325ea9e2df81622818a9bc182fb",
+    "reactBlock": 9761441,
+    "gapBps": 686,
+    "ethAmount": 1.581396101875853,
+    "expectedProfitUsd": 129.35574290501626,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 129.3557429050161,
+    "i": 1
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "4000000000000000000",
+    "gapTx": "0xd5639a5163835e0f282ada616019bd403c782278a992647f15d919859ed23cff",
+    "gapBlock": 69347964,
+    "gapTs": 1796200392,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3062.327880859375,
+      "detected": 7455.56884765625,
+      "loop": 8967.064208984375
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x09cdc4b61b24b2752af6b9860741e52cd2c5bfb6de2b56fdea01e321d5916a6a",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.639370163571548,
+        "amountOut": 4296.232330300357,
+        "block": 66392624,
+        "chainTs": 1,
+        "wall": 7455.56884765625
+      },
+      "uni": {
+        "tx": "0x4c518d2c0b4fa62ab00ce6e34045a5954dcd196c3877690e63bd5ed3f4d7b45e",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4164.34899710672,
+        "amountOut": 1.639370163571548,
+        "block": 69347966,
+        "chainTs": 2,
+        "wall": 8967.064208984375,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 10,
+    "reactTx": "0x083fb5094af6da2159a2bcede97e439a06e2472ab3448381d02cd7a62c7fa5f5",
+    "reactBlock": 9761457,
+    "gapBps": 698,
+    "ethAmount": 1.639370163571548,
+    "expectedProfitUsd": 131.8833331936365,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 131.88333319363664,
+    "i": 2
+  },
+  {
+    "where": "base",
+    "sellEth": false,
+    "amount": "12899000000000000000000",
+    "gapTx": "0xf8bc77cac4f9060d5105d11fdf6a98c7772bbb97a16225d1ef32ac0ee7968156",
+    "gapBlock": 66392697,
+    "gapTs": 1796200408,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2313.054443359375,
+      "detected": 4048.730712890625,
+      "loop": 5317.572509765625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xd5a3529912a6776189739e60dc98033c8307ecb3e0b464da4cdaac6080f4dbc7",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.3040583498322422,
+        "amountOut": 6366.221359042586,
+        "block": 66392702,
+        "chainTs": 1,
+        "wall": 4048.730712890625,
+        "blocksAfterGap": 5,
+        "sameChainSeconds": 1
+      },
+      "uni": {
+        "tx": "0x0f9df5f66b1092b8fd32aa5cf221d64ca7559acdd4c3bd53d138eb48c35179fb",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 6071.276413257178,
+        "amountOut": 2.3040583498322422,
+        "block": 69347982,
+        "chainTs": 2,
+        "wall": 5317.572509765625
+      }
+    },
+    "runId": 11,
+    "reactTx": "0xd8e8eaa66bf27e59f2fb2dbc4dd86eab269c0d493592c9b9eec8a2b5529813ef",
+    "reactBlock": 9761471,
+    "gapBps": 1019,
+    "ethAmount": 2.3040583498322422,
+    "expectedProfitUsd": 294.9449457854075,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 294.944945785408,
+    "i": 3
+  },
+  {
+    "where": "uni",
+    "sellEth": false,
+    "amount": "16186000000000000000000",
+    "gapTx": "0x5598d5bfb576adb7fd8eda07dca9e4755bc48fc37f248b018cc076c55e1c7b29",
+    "gapBlock": 69347999,
+    "gapTs": 1796200427,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3130.656494140625,
+      "detected": 7147.099853515625,
+      "loop": 8627.40478515625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x87b56b352776927a238cfa6bb857974699b4314645b80bc3bef9f5548958651c",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 6487.3636952941515,
+        "amountOut": 2.333175919302053,
+        "block": 66392795,
+        "chainTs": 0,
+        "wall": 7147.099853515625
+      },
+      "uni": {
+        "tx": "0xbe466d8ad126eed7be96ae8888daadc57c1740f75be8efc51ef1a468f3834ca1",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.333175919302053,
+        "amountOut": 6817.337198395931,
+        "block": 69348001,
+        "chainTs": 2,
+        "wall": 8627.40478515625,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 12,
+    "reactTx": "0x7d33bb377a4d576b9bf07fbb457484d56e9f57623c7e9e6e343b901c124928ed",
+    "reactBlock": 9761488,
+    "gapBps": 1062,
+    "ethAmount": 2.333175919302053,
+    "expectedProfitUsd": 329.97350310177933,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 329.9735031017799,
+    "i": 4
+  },
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "7000000000000000000",
+    "gapTx": "0xad0ac65e9d276b735cc9137e139c080c7e045f219530d137151ee174dffc63c2",
+    "gapBlock": 66392871,
+    "gapTs": 1796200443,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2289.711181640625,
+      "detected": 4301.298828125,
+      "loop": 5411.634033203125
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x7d0c0c204ef481f2c38ab3ec23c855bb39c8cbdc63383d7bdf92411b1dc38cf6",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 8691.938112379836,
+        "amountOut": 3.3785833584300957,
+        "block": 66392878,
+        "chainTs": 1,
+        "wall": 5411.634033203125,
+        "blocksAfterGap": 7,
+        "sameChainSeconds": 1.4
+      },
+      "uni": {
+        "tx": "0x6c5c5741a01f8249fabc69ec1281f1f6164f8b46ec331024c296cc6b0ef75d20",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.3785833584300957,
+        "amountOut": 9339.853093543026,
+        "block": 69348017,
+        "chainTs": 2,
+        "wall": 5411.634033203125
+      }
+    },
+    "runId": 13,
+    "reactTx": "0x79d852b06201f7a4b6dcb913ad50857b56398aead7dac7b346c91705c25e9778",
+    "reactBlock": 9761503,
+    "gapBps": 1519,
+    "ethAmount": 3.3785833584300957,
+    "expectedProfitUsd": 647.9149811631904,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 647.9149811631905,
+    "i": 5
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "8000000000000000000",
+    "gapTx": "0x70371ccbfde12f707d63547550415d3ec3da7584d3cf0014cd4f983ed012e235",
+    "gapBlock": 69348032,
+    "gapTs": 1796200460,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3424.154296875,
+      "detected": 7269.780029296875,
+      "loop": 8597.226806640625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xb9f0aa770846784ebd7cec87ed1937623d5e0e76e3ca7b9448e9a83c3e8420a8",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.257240351926651,
+        "amountOut": 8340.27685583747,
+        "block": 66392964,
+        "chainTs": 1,
+        "wall": 7269.780029296875
+      },
+      "uni": {
+        "tx": "0x21c009140ff87e95e357e65ce64e9faf5f5437f567992d73bbbc56e9d4291a14",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 7804.734358003161,
+        "amountOut": 3.257240351926651,
+        "block": 69348034,
+        "chainTs": 2,
+        "wall": 8597.226806640625,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 14,
+    "reactTx": "0x2a459a1d762c20e543fece6ffecb2e096cfd881a5383cbac08335c79bdd429b8",
+    "reactBlock": 9761519,
+    "gapBps": 1404,
+    "ethAmount": 3.257240351926651,
+    "expectedProfitUsd": 535.5424978343098,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 535.542497834309,
+    "i": 6
+  },
+  {
+    "where": "base",
+    "sellEth": false,
+    "amount": "7427000000000000000000",
+    "gapTx": "0x75309a0fd4627b94ce230cef5d71cb60957afa5df7a9b1ef589d9db7300e90e7",
+    "gapBlock": 66393040,
+    "gapTs": 1796200476,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2886.765625,
+      "detected": 6460.832763671875,
+      "loop": 10737.3046875
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x0105d050bd664e50c58c0ebd7e855011b9ed49382de30e8185de7c57623d145d",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.6295229201646637,
+        "amountOut": 4207.157470955986,
+        "block": 66393043,
+        "chainTs": 1,
+        "wall": 6460.832763671875,
+        "blocksAfterGap": 3,
+        "sameChainSeconds": 0.6
+      },
+      "uni": {
+        "tx": "0x9047276f67edfba4aa2939827c2077fb97e3589a438086b3e19e7f02777ef6c0",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4080.0777371400513,
+        "amountOut": 1.6295229201646637,
+        "block": 69348050,
+        "chainTs": 2,
+        "wall": 10737.3046875
+      }
+    },
+    "runId": 15,
+    "reactTx": "0x45d4a1d0c795fdcce22db63bff8e87baa2def19e735e38e6c0fa7148b6ee68f4",
+    "reactBlock": 9761534,
+    "gapBps": 688,
+    "ethAmount": 1.6295229201646637,
+    "expectedProfitUsd": 127.07973381593445,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 127.07973381593501,
+    "i": 7
+  },
+  {
+    "where": "uni",
+    "sellEth": false,
+    "amount": "10169000000000000000000",
+    "gapTx": "0x63e1cfefb16845e02dedfb267bb488bc59b105c9bf42bb33ba2b354f08e082dc",
+    "gapBlock": 69348065,
+    "gapTs": 1796200493,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3351.7783203125,
+      "detected": 7326.1748046875,
+      "loop": 8689.9306640625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xc15655f457221743493eaaa8a0bb83ccac4c91b60194008442fd74a380d3abad",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4092.7935985418403,
+        "amountOut": 1.5765113694475414,
+        "block": 66393128,
+        "chainTs": 1,
+        "wall": 7326.1748046875
+      },
+      "uni": {
+        "tx": "0x215edfb44841cf2683321fbbc2accafbbda1005429edc23791a827b03a09fb67",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.5765113694475414,
+        "amountOut": 4217.939902085809,
+        "block": 69348067,
+        "chainTs": 2,
+        "wall": 8689.9306640625,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 16,
+    "reactTx": "0x2a8aeff998ea23daec3cc0e984af0ff1959752c6c9aecfe68b8e7aa1c5e7575e",
+    "reactBlock": 9761550,
+    "gapBps": 678,
+    "ethAmount": 1.5765113694475414,
+    "expectedProfitUsd": 125.1463035439688,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 125.14630354396877,
+    "i": 8
+  },
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "5000000000000000000",
+    "gapTx": "0x0d1f5e0800d03f12efe1fa8cf149fa2da66e48ba747d060b16823baf09856ad7",
+    "gapBlock": 66393204,
+    "gapTs": 1796200509,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2676.192138671875,
+      "detected": 5758.148193359375,
+      "loop": 7415.801025390625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xe0086347c11f7b55041f1cd387b4855f550396022e2920ac066a90f8074ffc5d",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 5908.604907482772,
+        "amountOut": 2.404250156395147,
+        "block": 66393207,
+        "chainTs": 1,
+        "wall": 5758.148193359375,
+        "blocksAfterGap": 3,
+        "sameChainSeconds": 0.6
+      },
+      "uni": {
+        "tx": "0x4ab34244603744e26617d80d95e37e59aef7ddbf222c0a6797af65573409f183",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.404250156395147,
+        "amountOut": 6198.101325871155,
+        "block": 69348083,
+        "chainTs": 2,
+        "wall": 7415.801025390625
+      }
+    },
+    "runId": 17,
+    "reactTx": "0x074fcda6c719104a2e0786c9bfd51f404b05b1e8a225c7cad4c12a365922361e",
+    "reactBlock": 9761565,
+    "gapBps": 1027,
+    "ethAmount": 2.404250156395147,
+    "expectedProfitUsd": 289.49641838838204,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 289.49641838838215,
+    "i": 9
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "6000000000000000000",
+    "gapTx": "0xf060bdf31ef9e440e5df7af6418488125cb8aabbb16d7deb158a22a6a8a06a92",
+    "gapBlock": 69348098,
+    "gapTs": 1796200526,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3686.540283203125,
+      "detected": 7758.59521484375,
+      "loop": 9859.66943359375
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x59fe0ad9fb6843df963bfa76975fa2d2355c849de98258e8aee9900105f08f43",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.4558185958174716,
+        "amountOut": 5997.200572222203,
+        "block": 66393293,
+        "chainTs": 1,
+        "wall": 7758.59521484375
+      },
+      "uni": {
+        "tx": "0x17e295a7915f3aa4e1e9d162218cf8f06d8ab10ded163995c0ef42847eca4ec3",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 5718.886185924168,
+        "amountOut": 2.4558185958174716,
+        "block": 69348100,
+        "chainTs": 2,
+        "wall": 9859.66943359375,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 18,
+    "reactTx": "0xa5c3519e1a924cb940a30e71ecaaf5578f92c9863d5f1fdb8d7d580933310c33",
+    "reactBlock": 9761581,
+    "gapBps": 1020,
+    "ethAmount": 2.4558185958174716,
+    "expectedProfitUsd": 278.3143862980355,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 278.31438629803506,
+    "i": 10
+  },
+  {
+    "where": "base",
+    "sellEth": false,
+    "amount": "16689000000000000000000",
+    "gapTx": "0x12b566576364f6e0907800515485f793986ce0cea7b023ef1b01cd494c522999",
+    "gapBlock": 66393365,
+    "gapTs": 1796200541,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2351.639404296875,
+      "detected": 6153.802978515625,
+      "loop": 8712.238525390625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x6dfda1ea3c1ebeac52455290b65d96616ef6749d32492d41de52b70388121cca",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.1927547241774854,
+        "amountOut": 8350.254981944443,
+        "block": 66393369,
+        "chainTs": 1,
+        "wall": 6153.802978515625,
+        "blocksAfterGap": 4,
+        "sameChainSeconds": 0.8
+      },
+      "uni": {
+        "tx": "0x6f9d8fa8f7b91acc747c7e21aa5e935759db3d0a7360395794f2f5a6506f5c24",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 7819.446584136195,
+        "amountOut": 3.1927547241774854,
+        "block": 69348115,
+        "chainTs": 2,
+        "wall": 8712.238525390625
+      }
+    },
+    "runId": 19,
+    "reactTx": "0x9266a8646aa56295452f10551d039bd8bb1fd074010d9d25164ef580e1a60153",
+    "reactBlock": 9761595,
+    "gapBps": 1390,
+    "ethAmount": 3.1927547241774854,
+    "expectedProfitUsd": 530.8083978082473,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 530.8083978082477,
+    "i": 11
+  },
+  {
+    "where": "uni",
+    "sellEth": false,
+    "amount": "20238000000000000000000",
+    "gapTx": "0x9e407426a31753fdec078775da7c1746395a303084840b78be0f98ad23f8b3ee",
+    "gapBlock": 69348129,
+    "gapTs": 1796200557,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3505.282470703125,
+      "detected": 7378.932373046875,
+      "loop": 8682.58251953125
+    },
+    "chainTs": {
+      "detected": 0,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xa992055bc1e5c9bf100906057968c6c84b60d8d5b6e864c03c0df620e46075ee",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 8018.341843002059,
+        "amountOut": 3.0515574957163416,
+        "block": 66393450,
+        "chainTs": 1,
+        "wall": 7378.932373046875
+      },
+      "uni": {
+        "tx": "0x460f1aeb79bc4c799940cf1c9f685d9cf87493d75fdbd4461f5a5490b979ad3b",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.0515574957163416,
+        "amountOut": 8556.342731284418,
+        "block": 69348131,
+        "chainTs": 2,
+        "wall": 8682.58251953125,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 20,
+    "reactTx": "0x86e2fe02584f8c560b4bd2956225a8541065a1df0a2c8e6113234070c712bcb6",
+    "reactBlock": 9761610,
+    "gapBps": 1375,
+    "ethAmount": 3.0515574957163416,
+    "expectedProfitUsd": 538.000888282359,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 538.0008882823586,
+    "i": 12
+  },
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "3000000000000000000",
+    "gapTx": "0x0516a952201525fa459b3350533dbcd61060ddeb295ed9e7493b9341b997fc3b",
+    "gapBlock": 66393535,
+    "gapTs": 1796200575,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2579.566162109375,
+      "detected": 6570.2626953125,
+      "loop": 8136.066162109375
+    },
+    "chainTs": {
+      "detected": 0,
+      "loop": 3
+    },
+    "legs": {
+      "base": {
+        "tx": "0x26edd04301f9dd2a395d01a9747badb44a0207efc5e19190dc16f3f7214f8227",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4291.989002625044,
+        "amountOut": 1.6531745537769338,
+        "block": 66393541,
+        "chainTs": 2,
+        "wall": 8136.066162109375,
+        "blocksAfterGap": 6,
+        "sameChainSeconds": 1.2
+      },
+      "uni": {
+        "tx": "0x2769f39461ac5bc4266b2655dc5e7663a817dcf09f927e170e2293554642ded7",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.6531745537769338,
+        "amountOut": 4431.020499307186,
+        "block": 69348150,
+        "chainTs": 3,
+        "wall": 8136.066162109375
+      }
+    },
+    "runId": 21,
+    "reactTx": "0x40ee7127a14a1ac676d182a5545417ce2ecf93ff1a2b246d9cd8182d1ec56cee",
+    "reactBlock": 9761627,
+    "gapBps": 712,
+    "ethAmount": 1.6531745537769338,
+    "expectedProfitUsd": 139.03149668214192,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 139.03149668214155,
+    "i": 13
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "4000000000000000000",
+    "gapTx": "0xdc690fe26566c5934bb3fe08c797a9b824ba576afa8195174f5b47c0f55449d4",
+    "gapBlock": 69348165,
+    "gapTs": 1796200593,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3648.368408203125,
+      "detected": 9185.398193359375,
+      "loop": 11907.1279296875
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xa9696a938e61641334b399ea20c00d33996d65edcaf04f8992575d8e2e905e3a",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.6321201467886501,
+        "amountOut": 4213.140737321352,
+        "block": 66393627,
+        "chainTs": 1,
+        "wall": 9185.398193359375
+      },
+      "uni": {
+        "tx": "0x058e0478e74df1bc2b894e52834d16c8323fb6b15a6bf9469ea83c52f305b3e0",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4085.724877430782,
+        "amountOut": 1.6321201467886501,
+        "block": 69348167,
+        "chainTs": 2,
+        "wall": 11907.1279296875,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 22,
+    "reactTx": "0x62532c6e7ee855c82d3da583ca4e0110e4c986f4a652374826f56e6e1f20db49",
+    "reactBlock": 9761643,
+    "gapBps": 689,
+    "ethAmount": 1.6321201467886501,
+    "expectedProfitUsd": 127.41585989057013,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 127.41585989057057,
+    "i": 14
+  },
+  {
+    "where": "base",
+    "sellEth": false,
+    "amount": "12709000000000000000000",
+    "gapTx": "0x60a0e9a9b3894c87504aa87dfe92c4bb024a8b5c6a17cc5c838fef1c09c91acd",
+    "gapBlock": 66393690,
+    "gapTs": 1796200606,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2380.831787109375,
+      "detected": 4862.461669921875,
+      "loop": 6399.41943359375
+    },
+    "chainTs": {
+      "detected": 0,
+      "loop": 3
+    },
+    "legs": {
+      "base": {
+        "tx": "0xaed7ee404b36141044cfea8c3058d9213a03c7acc8e777d1ca0a30228479b49d",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.3043224678481056,
+        "amountOut": 6269.410775505057,
+        "block": 66393696,
+        "chainTs": 2,
+        "wall": 4862.461669921875,
+        "blocksAfterGap": 6,
+        "sameChainSeconds": 1.2
+      },
+      "uni": {
+        "tx": "0x3e4ba7ffd3098d22aa79b577616c54b146eef08bd252861a9ce9386618c8411b",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 5981.601848928756,
+        "amountOut": 2.3043224678481056,
+        "block": 69348181,
+        "chainTs": 3,
+        "wall": 6399.41943359375
+      }
+    },
+    "runId": 23,
+    "reactTx": "0x075172430340ecafbc9a9300d601979e8c9572826109cae973109c8e740e4062",
+    "reactBlock": 9761656,
+    "gapBps": 1010,
+    "ethAmount": 2.3043224678481056,
+    "expectedProfitUsd": 287.8089265763005,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 287.808926576301,
+    "i": 15
+  },
+  {
+    "where": "uni",
+    "sellEth": false,
+    "amount": "15941000000000000000000",
+    "gapTx": "0x3e7d89031a0c8326a832b259e71a931a41c1bb22ecf22e64aae98f26b2f039a0",
+    "gapBlock": 69348197,
+    "gapTs": 1796200625,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3282.792236328125,
+      "detected": 7783.244140625,
+      "loop": 9202.2880859375
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x87c19464e05121f370869fbd3aeee70681879cbcccb536d77e657c96f4509da0",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 6390.30767407196,
+        "amountOut": 2.334019223435908,
+        "block": 66393787,
+        "chainTs": 1,
+        "wall": 7783.244140625
+      },
+      "uni": {
+        "tx": "0xf19ad0ec7046962f1f05dd5acd420fc70e7fb75fd58c4dd8864e7679ed6350a3",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.334019223435908,
+        "amountOut": 6712.255661174637,
+        "block": 69348199,
+        "chainTs": 2,
+        "wall": 9202.2880859375,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 24,
+    "reactTx": "0x5d5acd509857c3453a5443c9eff4224dbd3e26ed1f63e458522d16b9a7bd2d6e",
+    "reactBlock": 9761673,
+    "gapBps": 1053,
+    "ethAmount": 2.334019223435908,
+    "expectedProfitUsd": 321.9479871026763,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 321.94798710267696,
+    "i": 16
+  },
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "7000000000000000000",
+    "gapTx": "0xb822e72c55632d8234a49be405b1b93a71d7338320e107e21306aa6834c09374",
+    "gapBlock": 66393868,
+    "gapTs": 1796200642,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2828.483642578125,
+      "detected": 5962.431640625,
+      "loop": 11138.556884765625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x742e24a2fb39934edbbaa796ad8bded5ce156801dffaa03578743eaf8d51e09f",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 8564.929630406405,
+        "amountOut": 3.3787879609358935,
+        "block": 66393873,
+        "chainTs": 1,
+        "wall": 5962.431640625,
+        "blocksAfterGap": 5,
+        "sameChainSeconds": 1
+      },
+      "uni": {
+        "tx": "0x7fb32d743af21f7f58f38712182927ac0715fe158390ad81e7f32b8d4ebe348a",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.3787879609358935,
+        "amountOut": 9197.4344095663,
+        "block": 69348216,
+        "chainTs": 2,
+        "wall": 11138.556884765625
+      }
+    },
+    "runId": 25,
+    "reactTx": "0x6f4068b644f7cb934a6d52b5e7ecab6d9121ac2f22968d63239f9da1593ade29",
+    "reactBlock": 9761689,
+    "gapBps": 1506,
+    "ethAmount": 3.3787879609358935,
+    "expectedProfitUsd": 632.5047791598951,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 632.5047791598954,
+    "i": 17
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "8000000000000000000",
+    "gapTx": "0x878e7e8161a2a0205bce262c34d382f32eb26055d8193f6cfc050853b430e8d1",
+    "gapBlock": 69348233,
+    "gapTs": 1796200661,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3875.884765625,
+      "detected": 7792.90380859375,
+      "loop": 9273.31982421875
+    },
+    "chainTs": {
+      "detected": 0,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x33ca8ab2dcb9aa69fa6510bc49613a30e22bfb16beb85b538c98e25116967b46",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.257078645146055,
+        "amountOut": 8217.443640424348,
+        "block": 66393970,
+        "chainTs": 1,
+        "wall": 7792.90380859375
+      },
+      "uni": {
+        "tx": "0x1ec8213c806eaab700ed5ea96fe9feb113d191121aa35b2a36390852df983427",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 7694.295918944262,
+        "amountOut": 3.257078645146055,
+        "block": 69348235,
+        "chainTs": 2,
+        "wall": 9273.31982421875,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 26,
+    "reactTx": "0xf972f1ea510351c412d5b6daa55c649c7bfee378716bab9565c9ccd54a78681d",
+    "reactBlock": 9761707,
+    "gapBps": 1392,
+    "ethAmount": 3.257078645146055,
+    "expectedProfitUsd": 523.1477214800867,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 523.1477214800861,
+    "i": 18
+  },
+  {
+    "where": "base",
+    "sellEth": false,
+    "amount": "7321000000000000000000",
+    "gapTx": "0x9c2e061c0b5922de446d05e363027dffa2f70c9236c93d6a95cafaa66e5c1345",
+    "gapBlock": 66394052,
+    "gapTs": 1796200679,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2702.15966796875,
+      "detected": 5787.787109375,
+      "loop": 8230.251708984375
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x161727fbde871b9ff56a72240e9f0566b8f0100fd0e5c8beda32b42773a8518e",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.630043151903368,
+        "amountOut": 4146.51910150249,
+        "block": 66394059,
+        "chainTs": 1,
+        "wall": 8230.251708984375,
+        "blocksAfterGap": 7,
+        "sameChainSeconds": 1.4
+      },
+      "uni": {
+        "tx": "0xa28282f76a5eef503b689204ac5aad3960e0f8d17d6953c2af4dd9be1a0b8c43",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4022.425872972133,
+        "amountOut": 1.630043151903368,
+        "block": 69348253,
+        "chainTs": 2,
+        "wall": 8230.251708984375
+      }
+    },
+    "runId": 27,
+    "reactTx": "0x873b8c63e313ab33bcc12f9d878395e4dcc3ecdb109e25b466bdab6bbae47e28",
+    "reactBlock": 9761724,
+    "gapBps": 683,
+    "ethAmount": 1.630043151903368,
+    "expectedProfitUsd": 124.09322853035671,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 124.09322853035701,
+    "i": 19
+  },
+  {
+    "where": "uni",
+    "sellEth": false,
+    "amount": "10021000000000000000000",
+    "gapTx": "0xce662651d22063d8c8aea936a166fc7e96693bb207ec9e8f17cf67080a1a2661",
+    "gapBlock": 69348267,
+    "gapTs": 1796200695,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3789.781005859375,
+      "detected": 7629.044921875,
+      "loop": 9103.041259765625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x53a9ff331ce61dbefb360288ad0826f055be5db87c0cdd257aed4aa6f60c89e0",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4033.533832572201,
+        "amountOut": 1.5769046425479516,
+        "block": 66394137,
+        "chainTs": 1,
+        "wall": 7629.044921875
+      },
+      "uni": {
+        "tx": "0x4dae1bdee38c62dd5a1499666de3decc264f128fa35548c5d53754676bc86559",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.5769046425479516,
+        "amountOut": 4155.66090020721,
+        "block": 69348269,
+        "chainTs": 2,
+        "wall": 9103.041259765625,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 28,
+    "reactTx": "0xf9715d684560254a9e7c49f54daae6f79a68b56ba2d333b69c397ca4b8943c34",
+    "reactBlock": 9761739,
+    "gapBps": 672,
+    "ethAmount": 1.5769046425479516,
+    "expectedProfitUsd": 122.12706763500893,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 122.1270676350091,
+    "i": 20
+  },
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "5000000000000000000",
+    "gapTx": "0x11faad4b3e18d0a0f76c482227945afc55d7f6e45832bef9d94b70f4c6732d12",
+    "gapBlock": 66394215,
+    "gapTs": 1796200711,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3020.209228515625,
+      "detected": 6116.0830078125,
+      "loop": 8538.61279296875
+    },
+    "chainTs": {
+      "detected": 0,
+      "loop": 3
+    },
+    "legs": {
+      "base": {
+        "tx": "0x222ee2efac3a6c920b5110f1bdb68821571cc3655d0030fb2129c5a330b3411c",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 5824.505396530616,
+        "amountOut": 2.4043755616579228,
+        "block": 66394222,
+        "chainTs": 2,
+        "wall": 6116.0830078125,
+        "blocksAfterGap": 7,
+        "sameChainSeconds": 1.4
+      },
+      "uni": {
+        "tx": "0x2414195fcad329fad5d719e15f0dfb4e3dce53b392a6a669f28c16c387b5606a",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.4043755616579228,
+        "amountOut": 6107.233872688005,
+        "block": 69348286,
+        "chainTs": 3,
+        "wall": 8538.61279296875
+      }
+    },
+    "runId": 29,
+    "reactTx": "0x57b21bb5c5c2536438bdf14ca8c2e1c5cf0c1c2157e06b096c77aac70d1e20c0",
+    "reactBlock": 9761755,
+    "gapBps": 1018,
+    "ethAmount": 2.4043755616579228,
+    "expectedProfitUsd": 282.7284761573893,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 282.7284761573892,
+    "i": 21
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "6000000000000000000",
+    "gapTx": "0x17599e104b6a229200cbfc7cba3bf292d079b0c3d3f96460cd913a322742963c",
+    "gapBlock": 69348301,
+    "gapTs": 1796200729,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3407.41162109375,
+      "detected": 7361.530029296875,
+      "loop": 8774.009765625
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x4213fc2a0d56ff395da10d72382346118acc1f4837f4d185dc4d8afd16388a11",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.455700757888769,
+        "amountOut": 5911.276128179865,
+        "block": 66394309,
+        "chainTs": 1,
+        "wall": 7361.530029296875
+      },
+      "uni": {
+        "tx": "0x1bc705a9c1224a69f3d24ed751d481bd6f2aade18aa7b16adf1c9a4989ce029e",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 5639.343189887258,
+        "amountOut": 2.455700757888769,
+        "block": 69348303,
+        "chainTs": 2,
+        "wall": 8774.009765625,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 30,
+    "reactTx": "0x1900acd3f4683674e8146a9df2dca2f97cebe35cfbbb71c60e1ac8f5c1be96a2",
+    "reactBlock": 9761771,
+    "gapBps": 1012,
+    "ethAmount": 2.455700757888769,
+    "expectedProfitUsd": 271.93293829260705,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 271.9329382926071,
+    "i": 22
+  },
+  {
+    "where": "base",
+    "sellEth": false,
+    "amount": "16454000000000000000000",
+    "gapTx": "0x88e9d9a65845478647a9c56ccd1a589585a82ce78010d4f02fd5d86cde740ae0",
+    "gapBlock": 66394389,
+    "gapTs": 1796200746,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2807.692138671875,
+      "detected": 5817.24462890625,
+      "loop": 8266.87158203125
+    },
+    "chainTs": {
+      "detected": 0,
+      "loop": 3
+    },
+    "legs": {
+      "base": {
+        "tx": "0x1dde713c3773143d43b393eabb75e4731a1c16fc92e4a3a4c34f4bd62b2fddf2",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.1942792192641396,
+        "amountOut": 8230.74684858767,
+        "block": 66394397,
+        "chainTs": 2,
+        "wall": 8266.87158203125,
+        "blocksAfterGap": 8,
+        "sameChainSeconds": 1.6
+      },
+      "uni": {
+        "tx": "0x3a8b34487a3f3e015e7661c9793691d1bc80c7322d9e72c3376aa0e1106ab795",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 7711.753953556151,
+        "amountOut": 3.1942792192641396,
+        "block": 69348321,
+        "chainTs": 3,
+        "wall": 8266.87158203125
+      }
+    },
+    "runId": 31,
+    "reactTx": "0x96bba273aadf0d571e0ecf4c30198a8b50ffa83067316764c1cca856265660ff",
+    "reactBlock": 9761787,
+    "gapBps": 1379,
+    "ethAmount": 3.1942792192641396,
+    "expectedProfitUsd": 518.9928950315194,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 518.9928950315198,
+    "i": 23
+  },
+  {
+    "where": "uni",
+    "sellEth": false,
+    "amount": "19944000000000000000000",
+    "gapTx": "0x03bd599f99b94a13eda4a8e953247bbbd264b028bef4223fd1abd651e1b13fd0",
+    "gapBlock": 69348335,
+    "gapTs": 1796200763,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3199.884521484375,
+      "detected": 7842.145263671875,
+      "loop": 10453.659423828125
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xc2cc9b1aa0610441925deda759b7e5cd3e9640404fdbaee13d346ca1693228b8",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 7903.4281696495145,
+        "amountOut": 3.052924930270848,
+        "block": 66394478,
+        "chainTs": 1,
+        "wall": 7842.145263671875
+      },
+      "uni": {
+        "tx": "0x3733441331b0d54e1579d3f3eab939cf7d5ac99a7343474e406f4da61a3b8f39",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.052924930270848,
+        "amountOut": 8428.973224804591,
+        "block": 69348337,
+        "chainTs": 2,
+        "wall": 10453.659423828125,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 32,
+    "reactTx": "0xdd3985af016aff3f917bfa23b12eefb1773c74624a3757dcff56c84d2ebd829c",
+    "reactBlock": 9761802,
+    "gapBps": 1363,
+    "ethAmount": 3.052924930270848,
+    "expectedProfitUsd": 525.545055155077,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 525.5450551550766,
+    "i": 24
+  },
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "3000000000000000000",
+    "gapTx": "0xbd0d8292059a8dda269d4f3fca4a038c4f4b29b9273d815158a5372e5152b3ca",
+    "gapBlock": 66394548,
+    "gapTs": 1796200778,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2483.22607421875,
+      "detected": 3985.39990234375,
+      "loop": 6376.007080078125
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x12c771f6ef4620137c3771f2b04fd0424d295063dc73d4f697b5a6ebd9f1f7ac",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4229.545207754771,
+        "amountOut": 1.6533623566652198,
+        "block": 66394552,
+        "chainTs": 1,
+        "wall": 3985.39990234375,
+        "blocksAfterGap": 4,
+        "sameChainSeconds": 0.8
+      },
+      "uni": {
+        "tx": "0x4e8cfa2cac2998085d73e46cd0e5f05d63eaa095e3c57e2150d4b50f07391edd",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.6533623566652198,
+        "amountOut": 4365.206779062613,
+        "block": 69348352,
+        "chainTs": 2,
+        "wall": 6376.007080078125
+      }
+    },
+    "runId": 33,
+    "reactTx": "0x5046ad5efc2cace45c935177bcb26502e3dda31ee1ec42df51a70bf8827b436b",
+    "reactBlock": 9761816,
+    "gapBps": 706,
+    "ethAmount": 1.6533623566652198,
+    "expectedProfitUsd": 135.66157130784256,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 135.66157130784268,
+    "i": 25
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "4000000000000000000",
+    "gapTx": "0xeb1c605fca06118b705cc58f1387a6ecfa1ecd5808e50c8f3689585003298361",
+    "gapBlock": 69348367,
+    "gapTs": 1796200795,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3535.44580078125,
+      "detected": 6990.30224609375,
+      "loop": 12404.28076171875
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xda77c217e4f341acba5bc37e15b5d8ce7df1a66100a7ffde6b93d13177218ee7",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 1.632031624808034,
+        "amountOut": 4151.1482750631785,
+        "block": 66394636,
+        "chainTs": 1,
+        "wall": 6990.30224609375
+      },
+      "uni": {
+        "tx": "0x7e97242fabcf2e298e305b79a39b9309c5e55979fb04e7763b5546b69fc2ef35",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 4026.8133546505173,
+        "amountOut": 1.632031624808034,
+        "block": 69348369,
+        "chainTs": 2,
+        "wall": 12404.28076171875,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 34,
+    "reactTx": "0xd6d6797a01c05c7b60166a56333d98e436b19d9a6e36802173568390dc312a39",
+    "reactBlock": 9761832,
+    "gapBps": 683,
+    "ethAmount": 1.632031624808034,
+    "expectedProfitUsd": 124.33492041266155,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 124.33492041266118,
+    "i": 26
+  },
+  {
+    "where": "base",
+    "sellEth": false,
+    "amount": "12524000000000000000000",
+    "gapTx": "0x9bb8747667303e61b0622aba0ed966e15dc56a9109f55b341367251e7089b4f6",
+    "gapBlock": 66394716,
+    "gapTs": 1796200812,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2583.2900390625,
+      "detected": 4809.761474609375,
+      "loop": 6330.752685546875
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x3881dcc2b60fb6aff188d78142be2f951591dded4e12e709ac74d8b8d595a01c",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.3051155775658385,
+        "amountOut": 6177.087773003363,
+        "block": 66394722,
+        "chainTs": 1,
+        "wall": 4809.761474609375,
+        "blocksAfterGap": 6,
+        "sameChainSeconds": 1.2
+      },
+      "uni": {
+        "tx": "0xc3cd5525215bd05530452c5afdf4df7de526757d17fcb4687e04a0a984f664a9",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 5895.9968310082495,
+        "amountOut": 2.3051155775658385,
+        "block": 69348386,
+        "chainTs": 2,
+        "wall": 6330.752685546875
+      }
+    },
+    "runId": 35,
+    "reactTx": "0xeb56a014d18c1de0fd4e956632616bf254156ec80633a290b7c854aa2f96d02f",
+    "reactBlock": 9761848,
+    "gapBps": 1001,
+    "ethAmount": 2.3051155775658385,
+    "expectedProfitUsd": 281.0909419951127,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 281.0909419951131,
+    "i": 27
+  },
+  {
+    "where": "uni",
+    "sellEth": false,
+    "amount": "15705000000000000000000",
+    "gapTx": "0xf8b43e86805aa6ff628e9698b2e0a270b1351d2296337730b8ce99f18d5895bd",
+    "gapBlock": 69348402,
+    "gapTs": 1796200830,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3335.3515625,
+      "detected": 7377.360107421875,
+      "loop": 9600.703125
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x6bf93ff96304ed3a395470b49f4ab9644377e2bb2cda4b065250569f42f7b632",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 6296.697606869149,
+        "amountOut": 2.3350067632699436,
+        "block": 66394811,
+        "chainTs": 1,
+        "wall": 7377.360107421875
+      },
+      "uni": {
+        "tx": "0x5fe9bc024aa9fcf2d993acf94c69e14631de321abedba0d04da93a5976efc9af",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 2.3350067632699436,
+        "amountOut": 6610.984540701044,
+        "block": 69348404,
+        "chainTs": 2,
+        "wall": 9600.703125,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 36,
+    "reactTx": "0x62e61dda3150fa6d93cbfe47b7d67a02c28c4f96499853e0d68960c120403f46",
+    "reactBlock": 9761864,
+    "gapBps": 1044,
+    "ethAmount": 2.3350067632699436,
+    "expectedProfitUsd": 314.2869338318952,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 314.2869338318951,
+    "i": 28
+  },
+  {
+    "where": "base",
+    "sellEth": true,
+    "amount": "7000000000000000000",
+    "gapTx": "0x1d8d6b4f05c7b627f317ac1ebd6e69fac16abee539f3dc6dfc747d1c2c5002a1",
+    "gapBlock": 66394888,
+    "gapTs": 1796200846,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 2555.2880859375,
+      "detected": 5868.199462890625,
+      "loop": 7364.537841796875
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0x545424f551429e65e320be616251672b5226211ef7298f065eec5d16c1e7f64a",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 8441.845510236233,
+        "amountOut": 3.3790060141198865,
+        "block": 66394894,
+        "chainTs": 1,
+        "wall": 5868.199462890625,
+        "blocksAfterGap": 6,
+        "sameChainSeconds": 1.2
+      },
+      "uni": {
+        "tx": "0x39100f45808f23292f7e1b7724bbc1af5bf2ba44a11a5f647daf8ee6137f0306",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.3790060141198865,
+        "amountOut": 9059.549445712846,
+        "block": 69348420,
+        "chainTs": 2,
+        "wall": 7364.537841796875
+      }
+    },
+    "runId": 37,
+    "reactTx": "0x5eaa9393dfad672bb6ca51643074517e5aea99d0dc7da958b80e20f52ef991de",
+    "reactBlock": 9761879,
+    "gapBps": 1493,
+    "ethAmount": 3.3790060141198865,
+    "expectedProfitUsd": 617.7039354766117,
+    "cheap": "base",
+    "outcome": "closed",
+    "realisedProfitUsd": 617.703935476613,
+    "i": 29
+  },
+  {
+    "where": "uni",
+    "sellEth": true,
+    "amount": "8000000000000000000",
+    "gapTx": "0x7268ce9118d493fd68fb09e2e0d30025c5ed3f339e4866cfbb3a4439013867d1",
+    "gapBlock": 69348436,
+    "gapTs": 1796200864,
+    "status": "success",
+    "wall": {
+      "gapConfirmed": 3500.704345703125,
+      "detected": 7597.1494140625,
+      "loop": 9597.881591796875
+    },
+    "chainTs": {
+      "detected": -1,
+      "loop": 2
+    },
+    "legs": {
+      "base": {
+        "tx": "0xd42614254cc0c062aeec6dd6ffdb1a76d3f9f3bf2c6c5a98e376ef6384b68e46",
+        "result": "executed",
+        "buyEth": false,
+        "amountIn": 3.2569167985334246,
+        "amountOut": 8098.373741259997,
+        "block": 66394982,
+        "chainTs": 1,
+        "wall": 7597.1494140625
+      },
+      "uni": {
+        "tx": "0xb9ab586c316f34fe17d6bdc675d060fff47a1d471afb35ce27d3b90dfded1d27",
+        "result": "executed",
+        "buyEth": true,
+        "amountIn": 7587.148245721913,
+        "amountOut": 3.2569167985334246,
+        "block": 69348438,
+        "chainTs": 2,
+        "wall": 9597.881591796875,
+        "blocksAfterGap": 2,
+        "sameChainSeconds": 2
+      }
+    },
+    "runId": 38,
+    "reactTx": "0x23de7e9c19099be9a6757b6d35d5ea0204da14d3e99da1d08c3913d093f8203e",
+    "reactBlock": 9761895,
+    "gapBps": 1380,
+    "ethAmount": 3.2569167985334246,
+    "expectedProfitUsd": 511.2254955380844,
+    "cheap": "uni",
+    "outcome": "closed",
+    "realisedProfitUsd": 511.22549553808403,
+    "i": 30
+  }
+]

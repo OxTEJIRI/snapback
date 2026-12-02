@@ -1,0 +1,13 @@
+{
+  "name": "snapback-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Measurement, stats and race scripts for Snapback",
+  "scripts": {
+    "stats": "node stats.mjs",
+    "race": "node race.mjs"
+  },
+  "dependencies": {
+    "viem": "2.21.55"
+  }
+}
