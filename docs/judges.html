@@ -17,10 +17,11 @@
 <a class="brand" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Snapback</span></a>
 <nav class="nav" aria-label="Site">
 <a href="index.html">Home</a>
+<a href="how.html">How it works</a>
 <a href="arena.html">Try it</a>
 <a href="results.html">Results</a>
-<a href="how.html">How it works</a>
 <a href="judges.html" aria-current="page">For judges</a>
+<button type="button" class="btn btn-lime nav-wallet" id="navWallet">Connect wallet</button>
 </nav>
 </div>
 </header>
@@ -131,5 +132,6 @@ const proof = [
 ];
 document.getElementById("proof").innerHTML = proof.map(([c, n, w, k, h]) => `<li><span class="num ${c}" style="width: 36px; height: 36px; font-size: 18px">${n}</span><span class="what">${w}</span><a class="hash" href="${txUrl(k, h)}" target="_blank" rel="noopener">${h}</a></li>`).join("");
 </script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

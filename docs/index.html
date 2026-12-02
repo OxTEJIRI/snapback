@@ -17,11 +17,11 @@
 <a class="brand" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Snapback</span></a>
 <nav class="nav" aria-label="Site">
 <a href="index.html" aria-current="page">Home</a>
+<a href="how.html">How it works</a>
 <a href="arena.html">Try it</a>
 <a href="results.html">Results</a>
-<a href="how.html">How it works</a>
 <a href="judges.html">For judges</a>
-<a class="btn btn-lime" href="arena.html">Try it</a>
+<button type="button" class="btn btn-lime nav-wallet" id="navWallet">Connect wallet</button>
 </nav>
 </div>
 </header>
@@ -44,16 +44,18 @@
 <div class="ground" aria-hidden="true"></div>
 <div class="shop left" aria-hidden="true"><div class="awning base"></div><div class="shop-body">Base shop<span class="price-tag" id="tagBase">2,415</span></div></div>
 <div class="shop right" aria-hidden="true"><div class="awning uni"></div><div class="shop-body">Unichain shop<span class="price-tag" id="tagUni">2,776</span></div></div>
-<svg class="snappy" viewBox="0 0 520 260" style="position: absolute; left: 0; right: 0; top: 18px; width: 100%; height: 260px" aria-hidden="true">
+<svg class="snappy" id="snappy" viewBox="0 0 520 260" style="position: absolute; left: 0; right: 0; top: 18px; width: 100%; height: 260px" aria-hidden="true">
+<path id="bandHit" d="M 112 210 Q 260 40 408 210" fill="none" stroke="transparent" stroke-width="60" stroke-linecap="round"></path>
 <path id="bandOuter" d="M 112 210 Q 260 40 408 210" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round"></path>
 <path id="bandInner" d="M 112 210 Q 260 40 408 210" fill="none" stroke="#B8F236" stroke-width="14" stroke-linecap="round"></path>
-<g class="eyes" id="eyes">
+<g id="eyesPos"><g class="eyes" id="eyes">
 <circle cx="244" cy="104" r="11" fill="#FFFFFF" stroke="#121212" stroke-width="3"></circle>
 <circle cx="276" cy="104" r="11" fill="#FFFFFF" stroke="#121212" stroke-width="3"></circle>
-<circle cx="247" cy="104" r="5" fill="#121212"></circle>
-<circle cx="279" cy="104" r="5" fill="#121212"></circle>
-</g>
+<circle id="pupilL" cx="244" cy="104" r="5" fill="#121212"></circle>
+<circle id="pupilR" cx="276" cy="104" r="5" fill="#121212"></circle>
+</g></g>
 </svg>
+<span class="drag-hint" id="dragHint" aria-hidden="true">grab me &amp; pull!</span>
 <div class="bubble" id="bubble">2,415 here, 2,776 there? Not on my watch.</div>
 <button type="button" class="btn btn-yellow scene-btn" id="snapBtn" style="min-height: 44px; padding: 8px 18px; font-size: 15px">Snap me back</button>
 </div>
@@ -116,9 +118,9 @@
 <section class="stack" style="gap: 24px" aria-labelledby="go-h">
 <h2 class="h2" id="go-h">Where to next?</h2>
 <div class="grid" style="--min: 240px; gap: 20px">
+<a class="card link-card" href="how.html"><strong>How it works →</strong><span>The contracts, step by step, and the safety rules.</span></a>
 <a class="card link-card" href="arena.html"><strong>Try it →</strong><span>Watch a demo, or shake up a shop yourself and see Snapback fix it.</span></a>
 <a class="card link-card" href="results.html"><strong>Results →</strong><span>Every test run, its timing, and the race against a bot.</span></a>
-<a class="card link-card" href="how.html"><strong>How it works →</strong><span>The contracts, step by step, and the safety rules.</span></a>
 <a class="card link-card" href="judges.html"><strong>For judges →</strong><span>Addresses, proof transactions and how to check it all.</span></a>
 </div>
 </section>
@@ -134,22 +136,94 @@
 </footer>
 
 <script>
-// Snappy demo on the home page: stretched (run #37 prices) vs snapped back.
+// Snappy on the home page: eyes follow the cursor, the band can be grabbed and pulled,
+// and it springs back. The button toggles stretched (run #37 prices) vs snapped back.
 (function () {
-  var snapped = false;
+  var svg = document.getElementById("snappy");
+  var paths = ["bandHit", "bandOuter", "bandInner"].map(function (id) { return document.getElementById(id); });
+  var eyesPos = document.getElementById("eyesPos");
+  var pupils = [document.getElementById("pupilL"), document.getElementById("pupilR")];
+  var whites = [244, 276];
+  var hint = document.getElementById("dragHint");
+  var bubble = document.getElementById("bubble");
   var btn = document.getElementById("snapBtn");
-  btn.addEventListener("click", function () {
-    snapped = !snapped;
-    var y = snapped ? 196 : 40;
-    var d = "M 112 210 Q 260 " + y + " 408 210";
-    document.getElementById("bandOuter").setAttribute("d", d);
-    document.getElementById("bandInner").setAttribute("d", d);
-    document.getElementById("eyes").style.transform = snapped ? "translateY(82px)" : "none";
-    document.getElementById("bubble").textContent = snapped ? "Fixed in 1.2 seconds!" : "2,415 here, 2,776 there? Not on my watch.";
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var snapped = false;
+  var rest = { x: 260, y: 40 };
+  var p = { x: 260, y: 40 }, v = { x: 0, y: 0 };
+  var dragging = false, moving = false, look = null, pulled = 0;
+
+  function texts() {
+    bubble.textContent = snapped ? "Fixed in 1.2 seconds!" : "2,415 here, 2,776 there? Not on my watch.";
     document.getElementById("tagBase").textContent = snapped ? "2,569" : "2,415";
     document.getElementById("tagUni").textContent = snapped ? "2,605" : "2,776";
     btn.textContent = snapped ? "Stretch me again" : "Snap me back";
+  }
+  function toSvg(e) {
+    var m = svg.getScreenCTM(); if (!m) return null;
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(m.inverse());
+  }
+  function render() {
+    var d = "M 112 210 Q " + p.x.toFixed(1) + " " + p.y.toFixed(1) + " 408 210";
+    paths.forEach(function (el) { el.setAttribute("d", d); });
+    // eyes ride on the top of the curve (the point halfway along it)
+    var ax = (520 + 2 * p.x) / 4 - 260, ay = (420 + 2 * p.y) / 4 - 125;
+    eyesPos.setAttribute("transform", "translate(" + ax.toFixed(1) + " " + ay.toFixed(1) + ")");
+    // pupils look at the cursor (or straight ahead)
+    var ex = 260 + ax, ey = 104 + ay;
+    var dx = 0, dy = 0;
+    if (look) { dx = look.x - ex; dy = look.y - ey; var n = Math.hypot(dx, dy) || 1; var r = Math.min(5, n / 12); dx = dx / n * r; dy = dy / n * r; }
+    pupils.forEach(function (c, i) { c.setAttribute("cx", (whites[i] + dx).toFixed(1)); c.setAttribute("cy", (104 + dy).toFixed(1)); });
+  }
+  function tick() {
+    if (!dragging) {
+      // damped spring back to the rest shape
+      v.x = (v.x + (rest.x - p.x) * 0.16) * 0.84;
+      v.y = (v.y + (rest.y - p.y) * 0.16) * 0.84;
+      p.x += v.x; p.y += v.y;
+    }
+    render();
+    if (dragging || Math.abs(v.x) + Math.abs(v.y) > 0.05 || Math.abs(rest.x - p.x) + Math.abs(rest.y - p.y) > 0.1) requestAnimationFrame(tick);
+    else { p.x = rest.x; p.y = rest.y; render(); moving = false; }
+  }
+  function kick() { if (calm && !dragging) { p.x = rest.x; p.y = rest.y; v.x = v.y = 0; render(); return; } if (!moving) { moving = true; requestAnimationFrame(tick); } }
+
+  window.addEventListener("pointermove", function (e) {
+    var q = toSvg(e); if (!q) return;
+    look = q;
+    if (dragging) {
+      p.x = Math.max(150, Math.min(370, q.x));
+      p.y = Math.max(-70, Math.min(330, q.y));
+      pulled = Math.max(pulled, Math.abs(p.y - rest.y));
+    }
+    if (!moving) render();
   });
+  document.addEventListener("pointerleave", function () { look = null; if (!moving) render(); });
+  paths[0].addEventListener("pointerdown", function (e) {
+    dragging = true; pulled = 0; svg.classList.add("grabbing");
+    try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+    hint.classList.add("gone");
+    bubble.textContent = "Hey! Where are you taking me?";
+    e.preventDefault(); kick();
+  });
+  function release() {
+    if (!dragging) return;
+    dragging = false; svg.classList.remove("grabbing");
+    bubble.textContent = pulled > 90 ? "Boing! I always snap back." : "Wheee!";
+    setTimeout(function () { if (!dragging) texts(); }, 1800);
+    kick();
+  }
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+
+  btn.addEventListener("click", function () {
+    snapped = !snapped;
+    rest.y = snapped ? 196 : 40;
+    texts(); kick();
+  });
+  render();
 })();
 
 // "Can you beat Snapback?" mini game: buy in the cheap shop, sell in the pricey one.
@@ -207,5 +281,6 @@
   });
 })();
 </script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

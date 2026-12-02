@@ -351,7 +351,9 @@ function setAccount(a) {
   $("connectBtn").hidden = !!account;
   if (account) notice("");
   refreshButtons();
+  window.snapWallet?.show(account);
 }
+window.addEventListener("snapback:account", (e) => setAccount(e.detail));
 if (eth()) {
   eth().request({ method: "eth_accounts" }).then((a) => a && a[0] && setAccount(a[0])).catch(() => {});
   eth().on?.("accountsChanged", (a) => setAccount(a[0]));
