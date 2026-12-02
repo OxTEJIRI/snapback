@@ -60,11 +60,19 @@ async function main() {
   $("raceTxt").textContent = `${race.length} races, two trades each. Whoever's trade landed first on a chain won that trade. The bot checked prices every ${[...intervals].map((i) => `${i / 1000} s`).join(" or every ")}.`;
 
   const rows = [...ok].reverse();
-  const render = (f) => ($("runs").innerHTML = rows.filter((r) => f === "all" || r.where === f).map(runRow).join(""));
-  render("all");
+  let filter = "all", showAll = false;
+  const render = () => {
+    const list = rows.filter((r) => filter === "all" || r.where === filter);
+    $("runs").innerHTML = (showAll ? list : list.slice(0, 6)).map(runRow).join("");
+    $("showAll").hidden = list.length <= 6;
+    $("showAll").textContent = showAll ? "Show fewer" : `Show all ${list.length} runs`;
+  };
+  render();
+  $("showAll").addEventListener("click", () => { showAll = !showAll; render(); });
   document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    render(b.dataset.f);
+    filter = b.dataset.f;
+    render();
   }));
 }
 

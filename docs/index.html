@@ -17,7 +17,7 @@
 <a class="brand" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Snapback</span></a>
 <nav class="nav" aria-label="Site">
 <a href="index.html" aria-current="page">Home</a>
-<a href="arena.html">Live arena</a>
+<a href="arena.html">Try it</a>
 <a href="results.html">Results</a>
 <a href="how.html">How it works</a>
 <a href="judges.html">For judges</a>
@@ -59,6 +59,27 @@
 </div>
 </section>
 
+<section class="card game" aria-labelledby="game-h">
+<div class="row between" style="align-items: baseline">
+<h2 class="h2" id="game-h">Can you beat Snapback?</h2>
+<span class="badge on-yellow">mini game · 10 seconds</span>
+</div>
+<p style="font-size: 17px">Both shops sell the same coin. When one price suddenly drops, <strong>buy in the cheap shop</strong> and <strong>sell in the pricey shop</strong> as fast as you can. That's exactly what Snapback does.</p>
+<div class="game-shops">
+<div class="gshop base"><span class="gname">Base shop</span><span class="gprice" id="gpBase">2,600</span><div class="row"><button type="button" class="btn btn-lime" data-shop="base" data-act="buy">Buy</button><button type="button" class="btn btn-yellow" data-shop="base" data-act="sell">Sell</button></div></div>
+<div class="gshop uni"><span class="gname">Unichain shop</span><span class="gprice" id="gpUni">2,600</span><div class="row"><button type="button" class="btn btn-lime" data-shop="uni" data-act="buy">Buy</button><button type="button" class="btn btn-yellow" data-shop="uni" data-act="sell">Sell</button></div></div>
+</div>
+<div class="game-bar">
+<span class="game-msg" id="gMsg" aria-live="polite">Press Start, then wait for a price to move.</span>
+<span class="game-time" id="gTime">0.00 s</span>
+<button type="button" class="btn btn-lime" id="gStart">Start</button>
+</div>
+<div class="vs" id="gVs" hidden>
+<div class="on-lime"><span class="who">Snapback</span><span class="t">1.2 s</span></div>
+<div><span class="who">You</span><span class="t" id="gYou">—</span></div>
+</div>
+</section>
+
 <section class="stack" style="gap: 28px" aria-labelledby="idea-h">
 <h2 class="h2" id="idea-h">The whole idea, in three steps</h2>
 <div class="grid" style="--min: 280px; gap: 24px">
@@ -95,7 +116,7 @@
 <section class="stack" style="gap: 24px" aria-labelledby="go-h">
 <h2 class="h2" id="go-h">Where to next?</h2>
 <div class="grid" style="--min: 240px; gap: 20px">
-<a class="card link-card" href="arena.html"><strong>Live arena →</strong><span>Stretch the market yourself and watch Snapback fix it.</span></a>
+<a class="card link-card" href="arena.html"><strong>Try it →</strong><span>Watch a demo, or shake up a shop yourself and see Snapback fix it.</span></a>
 <a class="card link-card" href="results.html"><strong>Results →</strong><span>Every test run, its timing, and the race against a bot.</span></a>
 <a class="card link-card" href="how.html"><strong>How it works →</strong><span>The contracts, step by step, and the safety rules.</span></a>
 <a class="card link-card" href="judges.html"><strong>For judges →</strong><span>Addresses, proof transactions and how to check it all.</span></a>
@@ -128,6 +149,61 @@
     document.getElementById("tagBase").textContent = snapped ? "2,569" : "2,415";
     document.getElementById("tagUni").textContent = snapped ? "2,605" : "2,776";
     btn.textContent = snapped ? "Stretch me again" : "Snap me back";
+  });
+})();
+
+// "Can you beat Snapback?" mini game: buy in the cheap shop, sell in the pricey one.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SNAP = 1.2; // Snapback's typical fix time in seconds (median of 30 live runs)
+  var state = "idle", cheap = null, t0 = 0, timer = null, wait = null, bought = false, sold = false, mistakes = 0;
+  var price = { base: $("gpBase"), uni: $("gpUni") };
+  var name = { base: "Base", uni: "Unichain" };
+  function msg(t) { $("gMsg").textContent = t; }
+  function setPrice(k, v) { price[k].textContent = v.toLocaleString("en-US"); price[k].classList.add("flash"); setTimeout(function () { price[k].classList.remove("flash"); }, 250); }
+  function best() { try { return Number(localStorage.getItem("snapbackBest")) || null; } catch (e) { return null; } }
+  function saveBest(t) { try { var b = best(); if (!b || t < b) localStorage.setItem("snapbackBest", String(t)); } catch (e) {} }
+
+  $("gStart").addEventListener("click", function () {
+    clearTimeout(wait); clearInterval(timer);
+    state = "waiting"; bought = false; sold = false; mistakes = 0; cheap = null;
+    setPrice("base", 2600); setPrice("uni", 2600);
+    $("gTime").textContent = "0.00 s"; $("gVs").hidden = true;
+    $("gStart").textContent = "Restart";
+    msg("Get ready… watch the prices!");
+    wait = setTimeout(function () {
+      cheap = Math.random() < 0.5 ? "base" : "uni";
+      setPrice(cheap, 2300);
+      state = "go"; t0 = performance.now();
+      timer = setInterval(function () { $("gTime").textContent = ((performance.now() - t0) / 1000).toFixed(2) + " s"; }, 30);
+      msg("Now! The " + name[cheap] + " shop just got cheap. Buy there, sell in the other one!");
+    }, 900 + Math.random() * 1800);
+  });
+
+  document.querySelectorAll(".gshop [data-act]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.dataset.shop, act = b.dataset.act;
+      if (state === "idle" || state === "done") { msg("Press Start first!"); return; }
+      if (state === "waiting") { msg("Not yet! Wait until a price moves."); return; }
+      var dear = cheap === "base" ? "uni" : "base";
+      if (act === "buy" && k === cheap && !bought) { bought = true; setPrice(cheap, 2450); msg(sold ? "" : "Nice buy! Now sell in the " + name[dear] + " shop."); }
+      else if (act === "sell" && k === dear && !sold) { sold = true; setPrice(dear, 2450); msg(bought ? "" : "Good sell! Now buy in the " + name[cheap] + " shop."); }
+      else if (act === "buy") { mistakes++; msg("Oops! The " + name[k] + " shop is the pricey one. Buy where it's cheaper."); }
+      else { mistakes++; msg("Oops! Sell in the shop where the price is higher."); }
+      if (bought && sold) {
+        clearInterval(timer); state = "done";
+        var t = (performance.now() - t0) / 1000;
+        $("gTime").textContent = t.toFixed(2) + " s";
+        $("gYou").textContent = t.toFixed(1) + " s";
+        $("gVs").hidden = false;
+        saveBest(t);
+        var b0 = best();
+        msg(t < SNAP
+          ? "Wow, faster than Snapback! But could you do it day and night, on two blockchains at once, without blinking? Snapback can."
+          : "You fixed it in " + t.toFixed(1) + " s. Snapback does it in about " + SNAP + " s, all day and night, without anyone watching." + (b0 ? " Your best: " + b0.toFixed(1) + " s." : ""));
+        $("gStart").textContent = "Play again";
+      }
+    });
   });
 })();
 </script>

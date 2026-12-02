@@ -253,3 +253,56 @@ pre.cmd { margin: 0; padding: 14px; border-radius: 14px; border: 2px solid var(-
   .shop { width: 130px; } .awning { width: 130px; } .shop-body { width: 116px; font-size: 15px; }
   .score .n { font-size: 72px; }
 }
+
+/* ---------- beginner helpers ---------- */
+.guide { display: flex; align-items: center; gap: 14px; }
+.guide img { flex: none; width: 56px; height: 56px; animation: bob 2.6s ease-in-out infinite; }
+.guide-bubble { position: relative; flex: 1; min-width: 0; border: var(--line); border-radius: 18px; background: var(--card); box-shadow: 5px 5px 0 var(--ink); padding: 14px 18px; font-size: 17px; }
+.guide-bubble::before { content: ""; position: absolute; left: -12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: var(--card); border-left: var(--line); border-bottom: var(--line); transform: rotate(45deg); }
+.guide-bubble strong { color: var(--lime); }
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: var(--line); border-radius: 16px; overflow: hidden; }
+.tabs button { min-height: 52px; border: 0; background: var(--soft); color: var(--text); font-weight: 700; font-size: 16px; cursor: pointer; }
+.tabs button + button { border-left: var(--line); }
+.tabs button[aria-selected="true"] { background: var(--lime); color: var(--ink); }
+.panel { display: flex; flex-direction: column; gap: 16px; }
+.easy-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.easy-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.es-n { flex: none; width: 32px; height: 32px; border-radius: 50%; border: var(--line); background: var(--soft); display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; }
+.easy-steps li.done .es-n { background: var(--lime); color: var(--ink); }
+.easy-steps li.done .es-n::after { content: "✓"; }
+.easy-steps li.done .es-n { font-size: 0; }
+.easy-steps li.done .es-n::after { font-size: 16px; }
+.easy-steps li > .stack { flex: 1; min-width: 0; }
+details.more { border: 2px dashed var(--dim); border-radius: 14px; padding: 8px 12px; }
+details.more summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 28px; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+"; display: inline-flex; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--ink); background: var(--soft); align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; }
+details.more[open] summary::before { content: "−"; background: var(--lime); color: var(--ink); }
+.chip-details { border-style: solid; border-color: var(--ink); background: var(--card); border-radius: 18px; }
+.progress { height: 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--soft); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--lime); transition: width .4s ease; }
+
+/* ---------- home game: beat Snapback ---------- */
+.game { display: flex; flex-direction: column; gap: 18px; }
+.game-shops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.gshop { border: var(--line); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.gshop.base { background: #23378A; } .gshop.uni { background: #7A1F57; }
+.gshop .gname { font-family: var(--display); font-weight: 800; font-size: 20px; }
+.gshop .gprice { font-family: var(--mono); font-weight: 700; font-size: 34px; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 2px 14px; transition: transform .2s; }
+.gshop .gprice.flash { transform: scale(1.12) rotate(-3deg); }
+.gshop .row { justify-content: center; }
+.gshop .btn { min-height: 46px; padding: 8px 16px; font-size: 15px; }
+.game-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.game-msg { font-weight: 700; font-size: 17px; flex: 1 1 300px; }
+.game-time { font-family: var(--mono); font-weight: 700; font-size: 28px; }
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vs div { border: var(--line); border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; }
+.vs .who { font-size: 13px; font-weight: 700; }
+.vs .t { font-family: var(--display); font-weight: 800; font-size: 32px; }
+@media (max-width: 640px) {
+  .gshop .gprice { font-size: 24px; }
+  .guide-bubble { font-size: 15px; }
+  .guide img { width: 44px; height: 44px; }
+  .arena .dock { order: -1; }
+  .stage { height: 440px; }
+}

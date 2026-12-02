@@ -17,7 +17,7 @@
 <a class="brand" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Snapback</span></a>
 <nav class="nav" aria-label="Site">
 <a href="index.html">Home</a>
-<a href="arena.html">Live arena</a>
+<a href="arena.html">Try it</a>
 <a href="results.html" aria-current="page">Results</a>
 <a href="how.html">How it works</a>
 <a href="judges.html">For judges</a>
@@ -32,6 +32,8 @@
 <h1 class="h1">Results</h1>
 <p class="lead">We opened 30 price gaps on real test blockchains on December 2, 2026 and timed how fast Snapback closed each one. Then we raced it against an ordinary trading bot.</p>
 </div>
+
+<div class="guide"><img src="assets/logo.svg" width="56" height="56" alt=""><div class="guide-bubble"><strong>In short:</strong> Snapback fixed all 30 price differences we made, usually in 1 to 2 seconds, and made a small profit every time. In a race, it beat an ordinary trading bot on every single trade.</div></div>
 
 <section class="grid" style="--min: 240px" aria-label="Headline numbers">
 <div class="sticker on-lime tilt-l"><span class="big" id="sBase">…</span><span style="font-weight: 500">typical round trip when the gap opens on Base</span></div>
@@ -68,7 +70,7 @@
 
 <section class="stack" style="gap: 18px" aria-labelledby="runs-h">
 <div class="row between">
-<h2 class="h3" style="font-size: 30px" id="runs-h">Every run</h2>
+<h2 class="h3" style="font-size: 30px" id="runs-h">The latest runs</h2>
 <div class="pills" role="group" aria-label="Filter by chain">
 <button type="button" class="pill-btn" data-f="all" aria-pressed="true">All</button>
 <button type="button" class="pill-btn" data-f="base" aria-pressed="false">Base</button>
@@ -76,6 +78,7 @@
 </div>
 </div>
 <div class="stack" style="gap: 12px" id="runs"><p class="muted">Loading runs…</p></div>
+<button type="button" class="btn" id="showAll" style="align-self: flex-start">Show all runs</button>
 <div class="row" style="gap: 16px; font-weight: 700"><a href="data/stats.json">Download all runs (JSON) ↗</a><a href="data/race.json">Race data (JSON) ↗</a><a href="https://github.com/OxTEJIRI/snapback/blob/main/results/STATS.md">Full stats write-up ↗</a></div>
 </section>
 
