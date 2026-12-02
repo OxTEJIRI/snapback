@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapback · results</title>
+<meta name="description" content="30 live Snapback runs on testnet: timings, profits, and a race against a polling bot.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Snapback</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Home</a>
+<a href="arena.html">Live arena</a>
+<a href="results.html" aria-current="page">Results</a>
+<a href="how.html">How it works</a>
+<a href="judges.html">For judges</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="wrap" style="gap: 40px">
+
+<div class="stack">
+<h1 class="h1">Results</h1>
+<p class="lead">We opened 30 price gaps on real test blockchains on December 2, 2026 and timed how fast Snapback closed each one. Then we raced it against an ordinary trading bot.</p>
+</div>
+
+<section class="grid" style="--min: 240px" aria-label="Headline numbers">
+<div class="sticker on-lime tilt-l"><span class="big" id="sBase">…</span><span style="font-weight: 500">typical round trip when the gap opens on Base</span></div>
+<div class="sticker tilt-r"><span class="big" id="sLoop">…</span><span style="font-weight: 500" id="sLoopTxt">typical time until both shops are fixed</span></div>
+<div class="sticker on-yellow tilt-l"><span class="big" id="sClosed">…</span><span style="font-weight: 500">runs closed the gap, every one profitable</span></div>
+<div class="sticker tilt-r"><span class="big" id="sProfit">…</span><span style="font-weight: 500" id="sProfitTxt">typical profit per run, in test sUSD</span></div>
+</section>
+
+<section class="card stack" style="gap: 22px" aria-labelledby="dots-h">
+<div class="row between" style="align-items: baseline">
+<h2 class="h3" style="font-size: 30px" id="dots-h">Every run, one dot</h2>
+<span style="font-size: 14px; font-weight: 700">time from the gap opening to the fix landing on the same chain</span>
+</div>
+<div class="stack" style="gap: 18px">
+<div class="plot-row"><span class="lbl"><span class="dot base" aria-hidden="true"></span>Base</span><div class="plot" id="plotBase" role="img" aria-label="Base runs"></div></div>
+<div class="plot-row"><span class="lbl"><span class="dot uni" aria-hidden="true"></span>Unichain</span><div class="plot" id="plotUni" role="img" aria-label="Unichain runs"></div></div>
+<div class="plot-row"><span class="lbl"></span><div class="axis"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div></div>
+</div>
+<p style="font-size: 14px; max-width: 820px">We timed each run by counting blocks on the chain where the gap opened. Base makes a new block every 0.2 seconds, so its dots spread out. Unichain only makes one every second, which is why its dots all land on 2.</p>
+</section>
+
+<section class="row" style="gap: 24px; align-items: stretch" aria-labelledby="race-h">
+<div class="card deep glow-pink stack" style="flex: 1 1 520px; min-width: 0; gap: 18px">
+<h2 class="h3" style="font-size: 30px" id="race-h">The race</h2>
+<div class="score"><div class="stack" style="align-items: center; gap: 4px"><span class="n" style="color: var(--lime)" id="raceSnap">…</span><span style="font-weight: 700">Snapback</span></div><span class="n" style="font-size: 56px; color: #6B6B8A" aria-hidden="true">:</span><div class="stack" style="align-items: center; gap: 4px"><span class="n" id="raceBot">…</span><span style="font-weight: 700">Trading bot</span></div></div>
+<p style="font-size: 15px" class="muted" id="raceTxt">Each race opens one gap with two trades to make. Whoever's trade lands first on a chain wins that trade.</p>
+</div>
+<div class="card stack" style="flex: 1 1 360px; min-width: 0; gap: 12px">
+<h3 class="h3" style="font-size: 22px">To be fair to the bot</h3>
+<p style="font-size: 15px">It ran on an ordinary laptop over public connections, which slows it down. A bot on a powerful server close to the network would be quicker.</p>
+<p style="font-size: 15px">The point is that Snapback needs no server at all, and still got there first every time.</p>
+</div>
+</section>
+
+<section class="stack" style="gap: 18px" aria-labelledby="runs-h">
+<div class="row between">
+<h2 class="h3" style="font-size: 30px" id="runs-h">Every run</h2>
+<div class="pills" role="group" aria-label="Filter by chain">
+<button type="button" class="pill-btn" data-f="all" aria-pressed="true">All</button>
+<button type="button" class="pill-btn" data-f="base" aria-pressed="false">Base</button>
+<button type="button" class="pill-btn" data-f="uni" aria-pressed="false">Unichain</button>
+</div>
+</div>
+<div class="stack" style="gap: 12px" id="runs"><p class="muted">Loading runs…</p></div>
+<div class="row" style="gap: 16px; font-weight: 700"><a href="data/stats.json">Download all runs (JSON) ↗</a><a href="data/race.json">Race data (JSON) ↗</a><a href="https://github.com/OxTEJIRI/snapback/blob/main/results/STATS.md">Full stats write-up ↗</a></div>
+</section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+<div class="wrap">
+<span>Snapback · built for the Reactive Omni Buildathon · runs on testnets, the coins have no real value</span>
+<a href="https://github.com/OxTEJIRI/snapback">Code on GitHub</a>
+</div>
+</footer>
+<script type="module" src="assets/results.js"></script>
+</body>
+</html>

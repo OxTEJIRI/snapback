@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapback · cross-chain prices, snapped back in a second</title>
+<meta name="description" content="Snapback spots when the same coin costs different amounts on Base and Unichain, and fixes it in about a second with a Reactive Network contract. No bot, no server.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Snapback</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html" aria-current="page">Home</a>
+<a href="arena.html">Live arena</a>
+<a href="results.html">Results</a>
+<a href="how.html">How it works</a>
+<a href="judges.html">For judges</a>
+<a class="btn btn-lime" href="arena.html">Try it</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="hero">
+<div class="stack" style="gap: 22px">
+<span class="tag-tilt">Reactive Omni Buildathon · Every Second Counts</span>
+<h1>Same coin.<br>Two shops.<br><span class="hilite">Two prices?</span></h1>
+<p class="lead" style="font-size: 21px; max-width: 520px">Snapback spots when the same coin costs different amounts on two blockchains, and fixes it in about a second. Nobody has to press a button.</p>
+<div class="row" style="gap: 14px">
+<a class="btn btn-lime" href="arena.html">Watch it happen live</a>
+<a class="btn" href="how.html">How it works</a>
+</div>
+</div>
+
+<div class="scene" id="scene" role="img" aria-label="Two shop stalls sell the same coin at different prices, joined by a stretched rubber band called Snappy">
+<div class="ground" aria-hidden="true"></div>
+<div class="shop left" aria-hidden="true"><div class="awning base"></div><div class="shop-body">Base shop<span class="price-tag" id="tagBase">2,415</span></div></div>
+<div class="shop right" aria-hidden="true"><div class="awning uni"></div><div class="shop-body">Unichain shop<span class="price-tag" id="tagUni">2,776</span></div></div>
+<svg class="snappy" viewBox="0 0 520 260" style="position: absolute; left: 0; right: 0; top: 18px; width: 100%; height: 260px" aria-hidden="true">
+<path id="bandOuter" d="M 112 210 Q 260 40 408 210" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round"></path>
+<path id="bandInner" d="M 112 210 Q 260 40 408 210" fill="none" stroke="#B8F236" stroke-width="14" stroke-linecap="round"></path>
+<g class="eyes" id="eyes">
+<circle cx="244" cy="104" r="11" fill="#FFFFFF" stroke="#121212" stroke-width="3"></circle>
+<circle cx="276" cy="104" r="11" fill="#FFFFFF" stroke="#121212" stroke-width="3"></circle>
+<circle cx="247" cy="104" r="5" fill="#121212"></circle>
+<circle cx="279" cy="104" r="5" fill="#121212"></circle>
+</g>
+</svg>
+<div class="bubble" id="bubble">2,415 here, 2,776 there? Not on my watch.</div>
+<button type="button" class="btn btn-yellow scene-btn" id="snapBtn" style="min-height: 44px; padding: 8px 18px; font-size: 15px">Snap me back</button>
+</div>
+</section>
+
+<section class="stack" style="gap: 28px" aria-labelledby="idea-h">
+<h2 class="h2" id="idea-h">The whole idea, in three steps</h2>
+<div class="grid" style="--min: 280px; gap: 24px">
+<div class="card stack" style="gap: 12px"><span class="num on-yellow">1</span><h3 class="h3">Prices drift apart</h3><p>Someone makes a big trade in one shop, so the coin suddenly gets cheaper there than in the other shop.</p></div>
+<div class="card stack" style="gap: 12px"><span class="num on-lime">2</span><h3 class="h3">Snapback notices</h3><p>A smart contract on Reactive Network is always watching both shops. It needs no bot, no server and no one awake at 3 a.m.</p></div>
+<div class="card stack" style="gap: 12px"><span class="num on-pink">3</span><h3 class="h3">It snaps them back</h3><p>It buys where the coin is cheap and sells where it is expensive, at the same time. The two prices meet again, and the trade earns a small profit.</p></div>
+</div>
+</section>
+
+<section class="stack" style="gap: 28px" aria-labelledby="num-h">
+<div class="row between" style="align-items: flex-end">
+<h2 class="h2" id="num-h">Does it actually work?</h2>
+<a href="results.html" style="font-weight: 700">See every run →</a>
+</div>
+<div class="grid" style="--min: 240px; gap: 24px">
+<div class="sticker on-lime tilt-l"><span class="big">1.2 s</span><span style="font-weight: 500">typical time to fix a price gap, measured on-chain</span></div>
+<div class="sticker tilt-r"><span class="big">30/30</span><span style="font-weight: 500">live test runs fixed the gap, every one at a profit</span></div>
+<div class="sticker on-yellow tilt-l"><span class="big">8 : 0</span><span style="font-weight: 500">trades won in a race against an ordinary trading bot</span></div>
+</div>
+</section>
+
+<section class="row" style="gap: 40px; align-items: center" aria-labelledby="why-h">
+<div class="stack" style="flex: 1 1 420px; min-width: 0; gap: 16px">
+<h2 class="h2" id="why-h">Why bother?</h2>
+<p style="font-size: 19px">When one coin lives on several blockchains, its price can drift. Today, fixing that takes a bot running on a server around the clock. Snapback does the same job with a smart contract that wakes up by itself the moment a price moves.</p>
+</div>
+<ul class="check-list" style="flex: 1 1 420px; min-width: 0">
+<li><span class="dot on-lime" aria-hidden="true"></span>Fair prices on both chains</li>
+<li><span class="dot on-yellow" aria-hidden="true"></span>No server to run or pay for</li>
+<li><span class="dot on-pink" aria-hidden="true"></span>Never trades at a loss: it double-checks first</li>
+</ul>
+</section>
+
+<section class="stack" style="gap: 24px" aria-labelledby="go-h">
+<h2 class="h2" id="go-h">Where to next?</h2>
+<div class="grid" style="--min: 240px; gap: 20px">
+<a class="card link-card" href="arena.html"><strong>Live arena →</strong><span>Stretch the market yourself and watch Snapback fix it.</span></a>
+<a class="card link-card" href="results.html"><strong>Results →</strong><span>Every test run, its timing, and the race against a bot.</span></a>
+<a class="card link-card" href="how.html"><strong>How it works →</strong><span>The contracts, step by step, and the safety rules.</span></a>
+<a class="card link-card" href="judges.html"><strong>For judges →</strong><span>Addresses, proof transactions and how to check it all.</span></a>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+<div class="wrap">
+<span>Snapback · built for the Reactive Omni Buildathon · runs on testnets, the coins have no real value</span>
+<a href="https://github.com/OxTEJIRI/snapback">Code on GitHub</a>
+</div>
+</footer>
+
+<script>
+// Snappy demo on the home page: stretched (run #37 prices) vs snapped back.
+(function () {
+  var snapped = false;
+  var btn = document.getElementById("snapBtn");
+  btn.addEventListener("click", function () {
+    snapped = !snapped;
+    var y = snapped ? 196 : 40;
+    var d = "M 112 210 Q 260 " + y + " 408 210";
+    document.getElementById("bandOuter").setAttribute("d", d);
+    document.getElementById("bandInner").setAttribute("d", d);
+    document.getElementById("eyes").style.transform = snapped ? "translateY(82px)" : "none";
+    document.getElementById("bubble").textContent = snapped ? "Fixed in 1.2 seconds!" : "2,415 here, 2,776 there? Not on my watch.";
+    document.getElementById("tagBase").textContent = snapped ? "2,569" : "2,415";
+    document.getElementById("tagUni").textContent = snapped ? "2,605" : "2,776";
+    btn.textContent = snapped ? "Stretch me again" : "Snap me back";
+  });
+})();
+</script>
+</body>
+</html>

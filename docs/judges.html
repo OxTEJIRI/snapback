@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapback · for judges</title>
+<meta name="description" content="Snapback evidence for judges: criteria, contract addresses, proof transactions and how to reproduce.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="assets/logo.svg" width="40" height="40" alt=""><span>Snapback</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Home</a>
+<a href="arena.html">Live arena</a>
+<a href="results.html">Results</a>
+<a href="how.html">How it works</a>
+<a href="judges.html" aria-current="page">For judges</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+
+<div class="row between" style="align-items: flex-end; gap: 18px">
+<div class="stack">
+<h1 class="h1">For judges</h1>
+<p class="lead">Everything you need to check Snapback in one place: how it meets each judging criterion, every contract address, proof transactions and how to run it yourself.</p>
+</div>
+<div class="row" style="gap: 12px">
+<a class="btn btn-lime" href="https://github.com/OxTEJIRI/snapback">GitHub repo ↗</a>
+<a class="btn" href="arena.html">Try the live arena</a>
+</div>
+</div>
+
+<section class="stack" style="gap: 20px" aria-labelledby="crit-h">
+<h2 class="h2" id="crit-h">The four criteria</h2>
+<div class="grid" style="--min: 260px; gap: 20px">
+<div class="card stack" style="gap: 10px"><span class="badge on-yellow" style="align-self: flex-start">Execution</span><h3 class="h3" style="font-size: 20px">It runs, on-chain</h3><p style="font-size: 15px">30 live runs with reactive transactions and callbacks across Lasna, Base and Unichain. Run #1's four linked hashes are below; all 30 are on the <a href="results.html">Results</a> page.</p></div>
+<div class="card stack" style="gap: 10px"><span class="badge on-lime" style="align-self: flex-start">Integration</span><h3 class="h3" style="font-size: 20px">The reactive contract is the strategy</h3><p style="font-size: 15px">Detection, sizing, the threshold and the cooldown all run inside <code>react()</code>. Nothing off-chain decides anything; take Reactive away and nothing trades.</p></div>
+<div class="card stack" style="gap: 10px"><span class="badge on-pink" style="align-self: flex-start">Usefulness</span><h3 class="h3" style="font-size: 20px">A price keeper with no server</h3><p style="font-size: 15px">Any token on several chains needs its prices kept in line. Snapback does it in about a second, without a bot to host or monitor.</p></div>
+<div class="card stack" style="gap: 10px"><span class="badge on-blue" style="align-self: flex-start">Craft</span><h3 class="h3" style="font-size: 20px">Tested and reproducible</h3><p style="font-size: 15px">11 Foundry tests including 256 fuzz runs, a one-command deploy script, measurement scripts and documented results.</p></div>
+</div>
+</section>
+
+<section class="card stack" style="gap: 18px" aria-labelledby="addr-h">
+<div class="row between" style="align-items: baseline">
+<h2 class="h3" style="font-size: 30px" id="addr-h">Deployed contracts</h2>
+<div class="pills" role="group" aria-label="Chain">
+<button type="button" class="pill-btn" data-tab="base" aria-pressed="true">Base Sepolia</button>
+<button type="button" class="pill-btn" data-tab="lasna" aria-pressed="false">Lasna</button>
+<button type="button" class="pill-btn" data-tab="uni" aria-pressed="false">Unichain Sepolia</button>
+</div>
+</div>
+<div class="stack" style="gap: 10px" id="addrs"></div>
+</section>
+
+<section class="stack" style="gap: 20px" aria-labelledby="proof-h">
+<h2 class="h2" id="proof-h">Proof: run #1, origin to callback</h2>
+<ol class="proof" id="proof"></ol>
+<p class="muted" style="font-size: 14px">The first full loop, a simple ping, is recorded too: <a href="https://github.com/OxTEJIRI/snapback/blob/main/deployments/LOOP_PROOF.md">LOOP_PROOF.md</a>. Run #1 in detail: <a href="https://github.com/OxTEJIRI/snapback/blob/main/deployments/RUN_001.md">RUN_001.md</a>.</p>
+</section>
+
+<section class="card deep glow-blue stack" style="gap: 16px" aria-labelledby="repro-h">
+<h2 class="h3" style="font-size: 30px" id="repro-h">Run it yourself</h2>
+<div class="grid" style="--min: 300px; gap: 16px">
+<div class="stack" style="gap: 8px"><strong style="color: var(--lime)">1 · Tests, no wallet needed</strong><pre class="cmd">git clone --recursive https://github.com/OxTEJIRI/snapback
+cd snapback
+forge test</pre></div>
+<div class="stack" style="gap: 8px"><strong style="color: var(--lime)">2 · Deploy your own copy</strong><pre class="cmd">cp .env.example .env   # add a testnet-only key
+bash script/deploy.sh</pre></div>
+<div class="stack" style="gap: 8px"><strong style="color: var(--lime)">3 · Measure it</strong><pre class="cmd">cd scripts &amp;&amp; npm install
+node stats.mjs --runs 5
+node race.mjs --intervals 1000 --per 2</pre></div>
+</div>
+</section>
+
+<section class="card stack" style="gap: 14px" id="gas" aria-labelledby="gas-h">
+<h2 class="h3" style="font-size: 30px" id="gas-h">Get test gas for the live arena</h2>
+<p>The arena's button sends one transaction from your wallet, so you need a little free test ETH on the chain whose shop you push. The coins you trade are minted for you.</p>
+<div class="grid" style="--min: 260px; gap: 14px">
+<div class="card soft stack" style="gap: 6px"><strong><span class="dot base" aria-hidden="true"></span> Base Sepolia</strong><a href="https://portal.cdp.coinbase.com/onchain-tools/faucet" target="_blank" rel="noopener">Coinbase Developer faucet ↗</a><a href="https://thirdweb.com/base-sepolia-testnet" target="_blank" rel="noopener">thirdweb faucet ↗</a></div>
+<div class="card soft stack" style="gap: 6px"><strong><span class="dot uni" aria-hidden="true"></span> Unichain Sepolia</strong><a href="https://thirdweb.com/unichain-sepolia-testnet" target="_blank" rel="noopener">thirdweb faucet ↗</a><a href="https://www.alchemy.com/faucets/unichain-sepolia" target="_blank" rel="noopener">Alchemy faucet ↗</a><a href="https://console.optimism.io/faucet" target="_blank" rel="noopener">Superchain faucet ↗</a></div>
+</div>
+<p class="muted" style="font-size: 14px">Some faucets ask for a wallet with a little mainnet history. A real faucet never asks for your private key or seed phrase.</p>
+</section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+<div class="wrap">
+<span>Snapback · built for the Reactive Omni Buildathon · runs on testnets, the coins have no real value</span>
+<a href="https://github.com/OxTEJIRI/snapback">Code on GitHub</a>
+</div>
+</footer>
+<script type="module">
+import { ADDR, addrUrl, txUrl } from "./assets/config.js";
+const sets = {
+  base: [["SnapPool", ADDR.base.pool], ["SnapExecutor", ADDR.base.executor], ["GapMaker", ADDR.base.gapMaker], ["sETH (MockToken)", ADDR.base.eth], ["sUSD (MockToken)", ADDR.base.usd]],
+  lasna: [["SnapbackBrain", ADDR.brain]],
+  uni: [["SnapPool", ADDR.uni.pool], ["SnapExecutor", ADDR.uni.executor], ["GapMaker", ADDR.uni.gapMaker], ["sETH (MockToken)", ADDR.uni.eth], ["sUSD (MockToken)", ADDR.uni.usd]],
+};
+const box = document.getElementById("addrs");
+function show(tab) {
+  box.innerHTML = sets[tab].map(([n, a]) => `<div class="addr-row"><span class="name">${n}</span><code>${a}</code><button type="button" class="copy" data-a="${a}">Copy</button><a href="${addrUrl(tab, a)}" target="_blank" rel="noopener" style="font-weight: 700; font-size: 14px">explorer ↗</a></div>`).join("");
+}
+box.addEventListener("click", async (e) => {
+  const b = e.target.closest(".copy");
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.a); b.textContent = "Copied!"; b.classList.add("ok"); }
+  catch { b.textContent = "Select it"; }
+  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("ok"); }, 1600);
+});
+document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  show(b.dataset.tab);
+}));
+show("base");
+const proof = [
+  ["on-yellow", "1", "Gap opened · Base Sepolia", "base", "0x3cc32bc9a132bb31cd515640fe6c7618ccee20fc8a98aa3d3368e041eb9a3317"],
+  ["on-lime", "2", "Reactive tx · Lasna", "lasna", "0xe4d590b2b0b7944c4d051b33a4b45a3d8f46b77860d4d1bcba342f4d76228a4a"],
+  ["on-blue", "3", "Buy callback · Base Sepolia", "base", "0x245e7c176f0bfc162dfcc69461b6df1f5f33377ba4a81cb8b811bd02f4d0ab26"],
+  ["on-pink", "4", "Sell callback · Unichain Sepolia", "uni", "0x235d4ee92007a7ca873eaab043501a35cd600e4f95ea4e2f2a0fcc5f8a8cf7a0"],
+];
+document.getElementById("proof").innerHTML = proof.map(([c, n, w, k, h]) => `<li><span class="num ${c}" style="width: 36px; height: 36px; font-size: 18px">${n}</span><span class="what">${w}</span><a class="hash" href="${txUrl(k, h)}" target="_blank" rel="noopener">${h}</a></li>`).join("");
+</script>
+</body>
+</html>

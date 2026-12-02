@@ -1,0 +1,346 @@
+[
+  {
+    "n": 1,
+    "interval": 1000,
+    "where": "base",
+    "sellEth": true,
+    "snapback": {
+      "where": "base",
+      "sellEth": true,
+      "amount": "6000000000000000000",
+      "gapTx": "0xe35f59bd28df7ba08b6afaa2ab45a9a08f34c00b69dc0a095a582b4660ed9655",
+      "gapBlock": 66395502,
+      "gapTs": 1796200969,
+      "status": "success",
+      "wall": {
+        "gapConfirmed": 3242.2109375,
+        "detected": 7074.142333984375,
+        "loop": 10850.198486328125
+      },
+      "chainTs": {
+        "detected": -1,
+        "loop": 2
+      },
+      "legs": {
+        "base": {
+          "tx": "0x0e186c4ff2a83f0781200ed2e82b84db79bd650836625ee09ba3ae6264e34423",
+          "result": "executed",
+          "buyEth": true,
+          "amountIn": 5927.837910972193,
+          "amountOut": 2.6635180931053473,
+          "block": 66395509,
+          "chainTs": 1,
+          "wall": 7074.142333984375,
+          "blocksAfterGap": 7,
+          "sameChainSeconds": 1.4
+        },
+        "uni": {
+          "tx": "0x976f1419176b6938424ef31c90ddd480f953f639bbc83c03b5b3ed51f42eea90",
+          "result": "executed",
+          "buyEth": false,
+          "amountIn": 2.6635180931053473,
+          "amountOut": 6236.163713245852,
+          "block": 69348543,
+          "chainTs": 2,
+          "wall": 10850.198486328125
+        }
+      },
+      "runId": 39,
+      "reactTx": "0x1b6aa5b479c48538e4c36168b0e2e3979210ccece08841734ac70e7e2a134d82",
+      "reactBlock": 9761995,
+      "gapBps": 1084,
+      "ethAmount": 2.6635180931053473,
+      "expectedProfitUsd": 308.3258022736586,
+      "cheap": "base",
+      "outcome": "closed",
+      "realisedProfitUsd": 308.32580227365906
+    },
+    "bot": {
+      "intervalMs": 1000,
+      "polls": 4,
+      "detected": 4117.51611328125,
+      "pollRpcMs": 277.264404296875,
+      "gapBps": 1084,
+      "legs": {
+        "base": {
+          "tx": "0xc7a1281f929f28ab3d7dbded4cec223d0055b6764a502347d681ff3824d528ef",
+          "status": "reverted",
+          "block": 66395511,
+          "index": 5,
+          "sentAt": 4117.654052734375,
+          "landedSeen": 6056.047607421875
+        },
+        "uni": {
+          "tx": "0xe6761f7a01fe216429add8e646f8f6bce0ad890d894f6d69de7a45656c1e52db",
+          "status": "reverted",
+          "block": 69348543,
+          "index": 5,
+          "sentAt": 4117.871826171875,
+          "landedSeen": 6525.318359375
+        }
+      }
+    },
+    "winners": {
+      "base": "snapback",
+      "uni": "snapback"
+    }
+  },
+  {
+    "n": 2,
+    "interval": 1000,
+    "where": "uni",
+    "sellEth": false,
+    "snapback": {
+      "where": "uni",
+      "sellEth": false,
+      "amount": "13692000000000000000000",
+      "gapTx": "0x3a258f67fa572d8e6c406ed1b25c829651b0b62733d55889761588e31fddb453",
+      "gapBlock": 69348560,
+      "gapTs": 1796200988,
+      "status": "success",
+      "wall": {
+        "gapConfirmed": 3189.6552734375,
+        "detected": 7325.570556640625,
+        "loop": 9388.00537109375
+      },
+      "chainTs": {
+        "detected": -1,
+        "loop": 2
+      },
+      "legs": {
+        "base": {
+          "tx": "0x7568b7ab20c39fe0c4e03d0606d3c572d66fd370f272be7e1e4643f3c9681e70",
+          "result": "executed",
+          "buyEth": true,
+          "amountIn": 6573.263484893896,
+          "amountOut": 2.816091827293503,
+          "block": 66395602,
+          "chainTs": 1,
+          "wall": 7325.570556640625
+        },
+        "uni": {
+          "tx": "0xc71107ef5ff77385603b0a24fb953a57b1068136b894b51449c0b94881579f12",
+          "result": "executed",
+          "buyEth": false,
+          "amountIn": 2.816091827293503,
+          "amountOut": 6948.17927225258,
+          "block": 69348562,
+          "chainTs": 2,
+          "wall": 9388.00537109375,
+          "blocksAfterGap": 2,
+          "sameChainSeconds": 2
+        }
+      },
+      "runId": 40,
+      "reactTx": "0x62aab05d7dbe624aa75eb7c398871f9931499a137d3446b2cb49405abcd17cff",
+      "reactBlock": 9762012,
+      "gapBps": 1181,
+      "ethAmount": 2.816091827293503,
+      "expectedProfitUsd": 374.91578735868404,
+      "cheap": "base",
+      "outcome": "closed",
+      "realisedProfitUsd": 374.9157873586837
+    },
+    "bot": {
+      "intervalMs": 1000,
+      "polls": 7,
+      "detected": 6892.011474609375,
+      "pollRpcMs": 299.917724609375,
+      "gapBps": 114,
+      "legs": {
+        "base": {
+          "tx": "0x68520ad3b12c7456333b7518230d63d78ff08aac26f9f4d7b85f591d3da74dad",
+          "status": "success",
+          "block": 66395614,
+          "index": 2,
+          "sentAt": 6892.041015625,
+          "landedSeen": 9626.1513671875
+        },
+        "uni": {
+          "tx": "0xf813c33dd897ac19854aa7960f15991c774007fffe86f1a1dc92ad5cbb432547",
+          "status": "success",
+          "block": 69348563,
+          "index": 1,
+          "sentAt": 6892.50537109375,
+          "landedSeen": 8693.766845703125
+        }
+      }
+    },
+    "winners": {
+      "base": "snapback",
+      "uni": "snapback"
+    }
+  },
+  {
+    "n": 3,
+    "interval": 5000,
+    "where": "base",
+    "sellEth": true,
+    "snapback": {
+      "where": "base",
+      "sellEth": true,
+      "amount": "6000000000000000000",
+      "gapTx": "0xd8cfe0fbdba7894630ee34cdfbb6ac753136160bf5cb005864ca1f9ed47b5dd1",
+      "gapBlock": 66395671,
+      "gapTs": 1796201003,
+      "status": "success",
+      "wall": {
+        "gapConfirmed": 3554.58984375,
+        "detected": 6597.2099609375,
+        "loop": 8958.43212890625
+      },
+      "chainTs": {
+        "detected": 0,
+        "loop": 2
+      },
+      "legs": {
+        "base": {
+          "tx": "0x806952e08dc2e64fad53e0ecd1ce23223e5fb68dc0a656d259a356d94e5116e9",
+          "result": "executed",
+          "buyEth": true,
+          "amountIn": 6041.0952021686535,
+          "amountOut": 2.7232529590516332,
+          "block": 66395680,
+          "chainTs": 1,
+          "wall": 6597.2099609375,
+          "blocksAfterGap": 9,
+          "sameChainSeconds": 1.8
+        },
+        "uni": {
+          "tx": "0xdaa2582661b36caf8db9aecf7605e17bb5369dfc4ddaef91a9dee8ee2f3486ce",
+          "result": "executed",
+          "buyEth": false,
+          "amountIn": 2.7232529590516332,
+          "amountOut": 6362.855033086584,
+          "block": 69348577,
+          "chainTs": 2,
+          "wall": 8958.43212890625
+        }
+      },
+      "runId": 41,
+      "reactTx": "0x13a297169f0f45467949bdfbc833e371e89d44e50d7ac1b3592f8f599201640f",
+      "reactBlock": 9762026,
+      "gapBps": 1108,
+      "ethAmount": 2.7232529590516332,
+      "expectedProfitUsd": 321.75983091793057,
+      "cheap": "base",
+      "outcome": "closed",
+      "realisedProfitUsd": 321.75983091793023
+    },
+    "bot": {
+      "intervalMs": 5000,
+      "polls": 1,
+      "detected": 5245.569091796875,
+      "pollRpcMs": 745.396728515625,
+      "gapBps": 1108,
+      "legs": {
+        "base": {
+          "tx": "0x56a30ceb2d979a7d69a6f4e1cd14b09a2c96c8353d015b2f046c8e2b4be6ab4c",
+          "status": "reverted",
+          "block": 66395687,
+          "index": 3,
+          "sentAt": 5245.578857421875,
+          "landedSeen": 8695.368408203125
+        },
+        "uni": {
+          "tx": "0x9855aaa734798cb493172c4f158b8a5c4db2f441a24f5722d56550a83362825f",
+          "status": "reverted",
+          "block": 69348579,
+          "index": 2,
+          "sentAt": 5245.9580078125,
+          "landedSeen": 7495.522216796875
+        }
+      }
+    },
+    "winners": {
+      "base": "snapback",
+      "uni": "snapback"
+    }
+  },
+  {
+    "n": 4,
+    "interval": 5000,
+    "where": "uni",
+    "sellEth": false,
+    "snapback": {
+      "where": "uni",
+      "sellEth": false,
+      "amount": "13656000000000000000000",
+      "gapTx": "0xdd8dcd5bab87605c6eb1dce3100806056327176c07fad91ab286d9cd2678b5e4",
+      "gapBlock": 69348594,
+      "gapTs": 1796201022,
+      "status": "success",
+      "wall": {
+        "gapConfirmed": 2771.089111328125,
+        "detected": 7022.020263671875,
+        "loop": 8165.421875
+      },
+      "chainTs": {
+        "detected": -1,
+        "loop": 2
+      },
+      "legs": {
+        "base": {
+          "tx": "0x23f99c941c04df2635893be645b6dc84f85e05ba6acc3ebc7ac6d0ec1f412fb5",
+          "result": "executed",
+          "buyEth": true,
+          "amountIn": 6569.055823984069,
+          "amountOut": 2.822086037791433,
+          "block": 66395772,
+          "chainTs": 1,
+          "wall": 7022.020263671875
+        },
+        "uni": {
+          "tx": "0x1582815f9e51ef9f8b9b28eb391ebe9fbfcd15a3dd20ccf830af450bf509b646",
+          "result": "executed",
+          "buyEth": false,
+          "amountIn": 2.822086037791433,
+          "amountOut": 6943.988238951224,
+          "block": 69348596,
+          "chainTs": 2,
+          "wall": 8165.421875,
+          "blocksAfterGap": 2,
+          "sameChainSeconds": 2
+        }
+      },
+      "runId": 42,
+      "reactTx": "0x734003fc17415af0adc1f59345f25c2d7357e9e05e2c9ba932d96962bbbc880d",
+      "reactBlock": 9762043,
+      "gapBps": 1181,
+      "ethAmount": 2.822086037791433,
+      "expectedProfitUsd": 374.93241496715393,
+      "cheap": "base",
+      "outcome": "closed",
+      "realisedProfitUsd": 374.9324149671547
+    },
+    "bot": {
+      "intervalMs": 5000,
+      "polls": 2,
+      "detected": 8923.571044921875,
+      "pollRpcMs": 1020.578857421875,
+      "gapBps": 641,
+      "legs": {
+        "base": {
+          "tx": "0x595d71778dc6cd956d53c54f69337b4ec776083800bc3eee120da4aa93173366",
+          "status": "success",
+          "block": 66395794,
+          "index": 3,
+          "sentAt": 8923.582275390625,
+          "landedSeen": 11328.560546875
+        },
+        "uni": {
+          "tx": "0xe4a67d94f74b104278326669aad3a78eff82079cc32a3935f7a3c1b2d7e25483",
+          "status": "reverted",
+          "block": 69348600,
+          "index": 1,
+          "sentAt": 8923.936279296875,
+          "landedSeen": 12394.05615234375
+        }
+      }
+    },
+    "winners": {
+      "base": "snapback",
+      "uni": "snapback"
+    }
+  }
+]
