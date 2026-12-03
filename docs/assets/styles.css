@@ -46,7 +46,8 @@ button { font-family: var(--body); color: inherit; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-weight: 700; font-size: 15px; }
 .nav a { padding: 8px 14px; border-radius: 999px; border: 2px solid transparent; text-decoration: none; }
 .nav a[aria-current="page"] { border-color: var(--ink); background: var(--lime); color: var(--ink); }
-.nav .btn { margin-left: 6px; padding: 8px 16px; }
+.nav { margin-left: auto; }
+.site-head .nav-wallet { padding: 8px 16px; }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 16px; border: var(--line); background: var(--card); color: var(--text); box-shadow: 5px 5px 0 var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
@@ -327,10 +328,21 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @keyframes drift { to { background-position: 520px 520px; } }
 
 /* Header wallet button + small toast */
-.nav .nav-wallet { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; }
-.nav .nav-wallet.connected { background: var(--card); color: var(--text); font-family: var(--mono); font-size: 13px; }
+.site-head .nav-wallet { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; }
+.site-head .nav-wallet.connected { background: var(--card); color: var(--text); font-family: var(--mono); font-size: 13px; }
 .live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); animation: blink 1.6s ease-in-out infinite; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%); z-index: 50; max-width: min(520px, calc(100% - 32px)); background: var(--deep); color: var(--text); border: var(--line); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 12px 16px; font-weight: 700; font-size: 15px; transition: transform .35s cubic-bezier(.34, 1.5, .64, 1); }
 .toast.show { transform: translate(-50%, 0); }
 .toast a { color: var(--lime); }
 @media (max-width: 640px) { .drag-hint { top: 96px; left: auto; right: 10px; transform: rotate(6deg); font-size: 12px; } }
+
+/* Phone header: logo + wallet on one row, the five pages as an even row of tabs below. */
+@media (max-width: 640px) {
+  .site-head .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 12px; padding-top: 12px; padding-bottom: 12px; }
+  .site-head .brand span { font-size: 22px; }
+  .site-head .nav-wallet { grid-row: 1; grid-column: 2; min-height: 40px; padding: 6px 14px; font-size: 14px; }
+  .site-head .nav { grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: var(--deep); border: 2px solid var(--ink); border-radius: 999px; padding: 4px; }
+  .site-head .nav a { padding: 7px 2px; text-align: center; font-size: 13px; white-space: nowrap; border-width: 2px; }
+  .site-head .nav a[data-short] { font-size: 0; }
+  .site-head .nav a[data-short]::after { content: attr(data-short); font-size: 13px; }
+}

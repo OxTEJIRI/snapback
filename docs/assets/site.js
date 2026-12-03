@@ -15,8 +15,10 @@
     t._h = setTimeout(function () { t.classList.remove("show"); }, 6000);
   }
 
+  var listening = false;
   function show(a) {
     account = a || null;
+    try { if (account) localStorage.setItem("snapbackWallet", account); else localStorage.removeItem("snapbackWallet"); } catch (e) {}
     btn.classList.toggle("connected", !!account);
     btn.innerHTML = account ? '<span class="live-dot" aria-hidden="true"></span>' + account.slice(0, 6) + "…" + account.slice(-4) : "Connect wallet";
     btn.title = account ? (onArena ? "Wallet connected" : "Wallet connected. Click to try it.") : "";
@@ -31,6 +33,7 @@
     }
     eth.request({ method: "eth_requestAccounts" }).then(function (a) {
       show(a[0]);
+      if (!listening && eth.on) { listening = true; eth.on("accountsChanged", function (x) { show(x[0]); window.dispatchEvent(new CustomEvent("snapback:account", { detail: x[0] })); }); }
       window.dispatchEvent(new CustomEvent("snapback:account", { detail: a[0] }));
       if (!onArena) toast('Connected! Head to <a href="arena.html">Try it</a> to shake up a shop.');
     }).catch(function (e) {
@@ -38,8 +41,7 @@
     });
   });
 
-  if (eth) {
-    eth.request({ method: "eth_accounts" }).then(function (a) { if (a && a[0]) show(a[0]); }).catch(function () {});
-    if (eth.on) eth.on("accountsChanged", function (a) { show(a[0]); });
-  }
+  // Never ask the wallet anything on page load (wallets like Phantom pop up when asked).
+  // Show the address remembered from the last connect instead.
+  try { var saved = localStorage.getItem("snapbackWallet"); if (saved) show(saved); } catch (e) {}
 })();

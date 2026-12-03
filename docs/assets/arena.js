@@ -354,10 +354,9 @@ function setAccount(a) {
   window.snapWallet?.show(account);
 }
 window.addEventListener("snapback:account", (e) => setAccount(e.detail));
-if (eth()) {
-  eth().request({ method: "eth_accounts" }).then((a) => a && a[0] && setAccount(a[0])).catch(() => {});
-  eth().on?.("accountsChanged", (a) => setAccount(a[0]));
-}
+// Never touch the wallet on page load (some wallets, like Phantom, pop up when asked).
+// Show the address remembered from the last connect; the wallet is only asked on a click.
+try { const saved = localStorage.getItem("snapbackWallet"); if (saved) setAccount(saved); } catch {}
 
 async function ensureChain(k) {
   const want = CHAINS[k].hex;
@@ -384,6 +383,11 @@ async function go() {
   const amt = sellEth ? Math.min(sel.size, pool.eth * 0.19) : Math.min(sel.size * pool.price, pool.usd * 0.19);
   notice("");
   try {
+    if (!eth()) { notice('No browser wallet found. Install <a href="https://metamask.io/download/" target="_blank" rel="noopener">MetaMask</a>, then reload this page.', "warn", true); return; }
+    // Re-confirm the account now that the user has clicked (the shown one may be remembered from before).
+    const accts = await eth().request({ method: "eth_requestAccounts" });
+    setAccount(accts[0]);
+    if (!account) return;
     await ensureChain(k);
     const bal = await pub[k].getBalance({ address: account });
     if (bal < 20_000_000_000_000n) {
