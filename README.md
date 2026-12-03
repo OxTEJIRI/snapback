@@ -6,7 +6,7 @@ Snapback keeps one token's price in line across two chains. The same sETH/sUSD m
 
 Built for the **Reactive Omni Buildathon**, track **Every Second Counts**.
 
-- **Live site:** https://thesnapback.vercel.app (open a gap yourself in the [Live arena](https://thesnapback.vercel.app/arena.html))
+- **Live site:** https://thesnapback.vercel.app (watch a demo or open a gap yourself on the [Try it page](https://thesnapback.vercel.app/arena.html))
 - **Results:** [results/STATS.md](results/STATS.md) · [results/RACE.md](results/RACE.md)
 - **Proof transactions:** [deployments/RUN_001.md](deployments/RUN_001.md) · [deployments/LOOP_PROOF.md](deployments/LOOP_PROOF.md)
 
@@ -22,6 +22,10 @@ Built for the **Reactive Omni Buildathon**, track **Every Second Counts**.
 - **Race against a polling bot:** Snapback won **8 of 8** legs across 4 races (bot polling every 1 s and every 5 s), decided by block number and position in block. The bot ran from a laptop over public RPCs, so a bot on a dedicated server would be faster; Snapback needs no server at all.
 
 How the timing is measured: the most precise numbers count blocks on the chain where the gap opened, so they time the full round trip out to Reactive Lasna and back. Lasna block timestamps are not compared with other chains, because CometBFT stamps each block with the previous block's commit time.
+
+## Built during the event
+
+Everything in this repository was written during the buildathon: the first commit is dated Nov 26, 2026 (the event opened Nov 5), and the contracts, tests, scripts and site were all added after that. The only outside code is used as a dependency: [`reactive-lib-omni`](https://github.com/Reactive-Network/reactive-lib-omni) and `forge-std`, pulled in as git submodules.
 
 ## How it works
 
