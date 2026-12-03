@@ -262,69 +262,227 @@ async function watchExternal(prevRun, bl) {
   await trace({ prevRun, from: { base: bl.base - 150n, uni: bl.uni - 40n, lasna: bl.lasna - 40n }, own: false });
 }
 
-// ---------------------------------------------------------------- demo (no wallet): replays real fix #37
+// ---------------------------------------------------------------- extra animation
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stageEl = $("stage");
+const pctPos = (k) => k === "brain" ? { x: 50, y: window.innerWidth <= 640 ? 24 : 12 } : { x: k === "base" ? 20 : 80, y: yFor(k === "base" ? mk.base.price : mk.uni.price) };
+const px = (k) => { const p = pctPos(k); return { x: (p.x / 100) * stageEl.clientWidth, y: (p.y / 100) * stageEl.clientHeight }; };
+
+/** A little burst of coins flying between two spots on the stage. */
+function coinsFly(fromK, toK, n = 6) {
+  if (calm || !mk) return;
+  const a = px(fromK), b = px(toK);
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("i");
+    c.className = "coin";
+    stageEl.appendChild(c);
+    const lift = 40 + Math.random() * 70, jx = (Math.random() - 0.5) * 50;
+    const anim = c.animate([
+      { transform: `translate(${a.x}px, ${a.y}px) scale(.4)`, opacity: 0 },
+      { transform: `translate(${(a.x + b.x) / 2 + jx}px, ${(a.y + b.y) / 2 - lift}px) scale(1.1) rotate(180deg)`, opacity: 1, offset: 0.5 },
+      { transform: `translate(${b.x}px, ${b.y}px) scale(.5) rotate(360deg)`, opacity: 0 },
+    ], { duration: 650 + Math.random() * 300, delay: i * 70, easing: "ease-in-out", fill: "both" });
+    anim.onfinish = () => c.remove();
+  }
+}
+/** The shop wobbles and a ring spreads out from it. */
+function bump(k) {
+  const el = $(k === "base" ? "puckBase" : "puckUni");
+  el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+  setTimeout(() => el.classList.remove("shake"), 650);
+  if (calm || !mk) return;
+  const p = px(k);
+  const r = document.createElement("i");
+  r.className = "ring";
+  r.style.left = `${p.x}px`; r.style.top = `${p.y + 8}px`;
+  stageEl.appendChild(r);
+  r.addEventListener("animationend", () => r.remove());
+}
+function confetti() {
+  if (calm) return;
+  const colors = ["#B8F236", "#FFD23F", "#3B6BFF", "#FF5FA2", "#FFF4DE"];
+  for (let i = 0; i < 34; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.background = colors[i % colors.length];
+    stageEl.appendChild(c);
+    const x = Math.random() * stageEl.clientWidth, drift = (Math.random() - 0.5) * 140;
+    c.animate([
+      { transform: `translate(${x}px, -20px) rotate(0deg)`, opacity: 1 },
+      { transform: `translate(${x + drift}px, ${stageEl.clientHeight + 20}px) rotate(${360 + Math.random() * 540}deg)`, opacity: 1 },
+    ], { duration: 1500 + Math.random() * 1300, delay: Math.random() * 350, easing: "cubic-bezier(.3,.6,.6,1)", fill: "both" }).onfinish = () => c.remove();
+  }
+}
+/** Count a price label up or down instead of jumping. */
+const shown = { b: null, u: null };
+function tweenPrice(key, el, to) {
+  const from = shown[key] ?? to;
+  shown[key] = to;
+  if (calm || Math.abs(from - to) < 1) { el.textContent = Math.round(to).toLocaleString("en-US"); return; }
+  const t0 = now();
+  const step = () => {
+    const t = Math.min(1, (now() - t0) / 600), e = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US");
+    if (t < 1 && shown[key] === to) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function mood(m) { const f = $("face"); f.classList.remove("shocked", "cheer"); if (m) f.classList.add(m); }
+
+// Snappy's eyes: follow the pointer, and roll lazily around when nobody is moving one.
+(function eyes() {
+  const pupils = [...document.querySelectorAll("#face i")];
+  let target = null, lastMove = 0;
+  window.addEventListener("pointermove", (e) => { target = { x: e.clientX, y: e.clientY }; lastMove = now(); }, { passive: true });
+  function frame() {
+    const box = $("face").getBoundingClientRect();
+    const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+    let dx, dy;
+    if (target && now() - lastMove < 2500) {
+      dx = target.x - cx; dy = target.y - cy;
+      const n = Math.hypot(dx, dy) || 1, r = Math.min(5, n / 14);
+      dx = (dx / n) * r; dy = (dy / n) * r;
+    } else {
+      const t = now() / 1000;
+      dx = Math.cos(t * 2.2) * 4.5; dy = Math.sin(t * 2.2) * 4.5; // rolling
+    }
+    pupils.forEach((p) => (p.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`));
+    if (!calm) requestAnimationFrame(frame);
+  }
+  if (!calm) requestAnimationFrame(frame);
+})();
+
+// ---------------------------------------------------------------- demo (no wallet): replays a random real fix
+const SHOP = { base: "Base", uni: "Unichain" };
+const REF = 2700; // shops start together at this price; the gap, timings and profit come from the real run
+let runsCache = null, lastKey = null, lastId = null;
+async function loadRuns() {
+  if (runsCache) return runsCache;
+  try { runsCache = (await (await fetch("data/stats.json")).json()).filter((r) => r.outcome === "closed"); } catch { runsCache = []; }
+  return runsCache;
+}
+async function pickScenario() {
+  const runs = await loadRuns();
+  if (!runs.length) return null;
+  const key = (r) => `${r.where}-${r.sellEth}`;
+  let pool = runs.filter((r) => r.runId !== lastId && key(r) !== lastKey);
+  if (!pool.length) pool = runs.filter((r) => r.runId !== lastId);
+  const r = pool[Math.floor(Math.random() * pool.length)];
+  lastId = r.runId; lastKey = key(r);
+  return r;
+}
+/** Turn one real run (where, direction, gap, timings, profit) into the four stage states and the story. */
+function build(r) {
+  const W = r.where, O = W === "base" ? "uni" : "base", sell = r.sellEth, g = r.gapBps / 10000;
+  const cheapK = sell ? W : O, dearK = sell ? O : W;
+  const c = sell ? REF / (1 + g) : REF, p = sell ? REF : REF * (1 + g);
+  const mid = Math.sqrt(c * p), tail = Math.pow(p / c, 0.05); // the brain trades 90% of the ideal size, so a sliver of gap is left
+  const cF = mid / tail, pF = mid * tail;
+  const P = (cheap, dear) => ({ [cheapK === "base" ? "b" : "u"]: cheap, [dearK === "base" ? "b" : "u"]: dear });
+  const S = [P(REF, REF), P(c, p), sell ? P(cF, p) : P(c, pF), P(cF, pF)];
+  const T1 = r.legs[W].sameChainSeconds, T2 = Math.max(T1, r.chainTs.loop);
+  const amount = Number(r.amount) / 1e18;
+  const gapTxt = (g * 100).toFixed(2);
+  const size = g >= 0.12 ? "big" : g >= 0.09 ? "solid" : g >= 0.07 ? "medium" : "small";
+  const title = sell
+    ? { big: "The big dump", solid: "A solid sell-off", medium: "A medium sale", small: "A little sell-off" }[size]
+    : { big: "The shopping spree", solid: "A solid buy-up", medium: "A medium buy", small: "A little top-up" }[size];
+  return {
+    r, W, O, sell, cheapK, dearK, S, T1, T2, gapTxt,
+    title: `${title} on ${SHOP[W]}`,
+    moved: (r.ethAmount).toFixed(3),
+    event: sell
+      ? `Someone sold ${amount.toLocaleString("en-US", { maximumFractionDigits: 1 })} coins in the ${SHOP[W]} shop, so its price dropped.`
+      : `Someone spent ${Math.round(amount).toLocaleString("en-US")} test dollars buying coins in the ${SHOP[W]} shop, so its price shot up.`,
+    firstStep: sell ? 3 : 4, // the fix on the chain where the gap opened lands first
+  };
+}
+
 async function demo() {
   if (tracing) return;
   tracing = true; demoing = true;
   refreshButtons();
+  const r = await pickScenario();
+  if (!r) { tracing = false; demoing = false; refreshButtons(); notice("Couldn't load the demo data. Try again in a moment.", "warn"); return; }
+  const sc = build(r);
   watchStage();
   resetSteps();
-  $("cpSub").textContent = "Demo · a replay of real fix #37 from our test runs";
-  // Real fix #37 prices from its on-chain Sync events: start, after the big sale, after the buy, after the sell.
-  const S = [{ b: 2749, u: 2776, g: "0.98%" }, { b: 2415, u: 2776, g: "14.93%" }, { b: 2569, u: 2776, g: "8.06%" }, { b: 2569, u: 2605, g: "1.40%" }];
+  $("demoStory").hidden = false;
+  $("demoStory").innerHTML = `<strong>${sc.title}</strong> · the ${SHOP[sc.W]} shop price ${sc.sell ? "drops" : "jumps"} by ${sc.gapTxt}%`;
+  $("cpSub").textContent = `Demo · a replay of real fix #${r.runId} from our test runs`;
   const show = (p) => {
-    const lo = Math.min(p.b, p.u), hi = Math.max(p.b, p.u);
-    mk = { base: { price: p.b }, uni: { price: p.u }, gapPct: ((hi - lo) / lo) * 100 };
+    const b = p.b ?? mk?.base.price, u = p.u ?? mk?.uni.price;
+    const lo = Math.min(b, u), hi = Math.max(b, u);
+    mk = { base: { price: b }, uni: { price: u }, gapPct: ((hi - lo) / lo) * 100 };
     draw(mk);
-    $("gapVal").textContent = p.g;
+    tweenPrice("b", $("priceBase"), b); tweenPrice("u", $("priceUni"), u);
+    $("gapVal").textContent = `${mk.gapPct.toFixed(2)}%`;
   };
-  scale = computeScale({ base: { price: 2590 }, uni: { price: 2600 } });
-  show(S[0]);
-  $("caption").textContent = "Watch the Base shop…";
-  guide("<strong>Watch the blue Base shop.</strong> Someone is about to sell a lot of coins there…");
+  shown.b = shown.u = null;
+  mood(null);
+  scale = computeScale({ base: { price: sc.S[1].b }, uni: { price: sc.S[1].u } });
+  show(sc.S[0]);
+  $("caption").textContent = `Watch the ${SHOP[sc.W]} shop…`;
+  guide(`<strong>Watch the ${sc.W === "base" ? "blue Base" : "pink Unichain"} shop.</strong> ${sc.sell ? "Someone is about to sell a lot of coins there…" : "Someone is about to buy a lot of coins there…"}`);
   await sleep(1200);
 
   const t0 = now();
   startClock(t0);
-  show(S[1]);
+  show(sc.S[1]);
+  bump(sc.W); mood("shocked");
   setStep(1, "done", "0.0s");
-  $("c1").textContent = CHAINS.base.name;
-  $("d1").textContent = "A big sale of 7 coins made the Base shop much cheaper.";
-  $("caption").textContent = "Whoa, Base just got a lot cheaper!";
-  guide("<strong>Uh-oh!</strong> The same coin now costs 2,415 in one shop and 2,776 in the other. Watch me fix it!");
+  $("c1").textContent = CHAINS[sc.W].name;
+  $("d1").textContent = sc.event;
+  $("caption").textContent = sc.sell ? `Whoa, ${SHOP[sc.W]} just got a lot cheaper!` : `Whoa, ${SHOP[sc.W]} just got a lot pricier!`;
+  guide(`<strong>Uh-oh!</strong> The same coin now costs <strong>${Math.round(mk.base.price).toLocaleString("en-US")}</strong> in the Base shop and <strong>${Math.round(mk.uni.price).toLocaleString("en-US")}</strong> in the Unichain shop. Watch me fix it!`);
   await sleep(450);
 
   setStep(2, "done", "same sec");
-  $("d2").textContent = "It saw the prices 14.93% apart and decided to move 3.379 coins.";
-  $("c3").textContent = CHAINS.base.name;
-  $("c4").textContent = CHAINS.uni.name;
+  $("d2").textContent = `It saw the prices ${sc.gapTxt}% apart and decided to move ${sc.moved} coins.`;
+  $("c3").textContent = CHAINS[sc.cheapK].name;
+  $("c4").textContent = CHAINS[sc.dearK].name;
   setStep(3, "active"); setStep(4, "active");
   $("brain").classList.add("firing");
   $("caption").textContent = "Snapback is on it…";
-  spark("sparkA", "base", "brain");
-  setTimeout(() => { spark("sparkA", "brain", "base"); spark("sparkB", "brain", "uni"); }, 450);
-  await sleep(1200 - (now() - t0));
+  spark("sparkA", sc.W, "brain");
+  coinsFly(sc.W, "brain", 4);
+  setTimeout(() => {
+    spark("sparkA", "brain", sc.cheapK); spark("sparkB", "brain", sc.dearK);
+    coinsFly("brain", sc.cheapK, 5); coinsFly("brain", sc.dearK, 5);
+  }, 450);
+  await sleep(Math.max(0, sc.T1 * 1000 - (now() - t0)));
 
-  show(S[2]);
-  setStep(3, "done", "1.2s");
-  $("d3").textContent = "Bought 3.379 coins in the Base shop, so its price went back up.";
-  await sleep(2000 - (now() - t0));
-
-  show(S[3]);
-  setStep(4, "done", "2.0s");
-  $("d4").textContent = "Sold 3.379 coins in the Unichain shop, so its price came down.";
+  const finalText = (k) => k === sc.cheapK
+    ? `Bought ${sc.moved} coins in the ${SHOP[sc.cheapK]} shop, so its price went back up.`
+    : `Sold ${sc.moved} coins in the ${SHOP[sc.dearK]} shop, so its price came down.`;
+  const land = (step, k, t) => { setStep(step, "done", `${t.toFixed(1)}s`); $(`d${step}`).textContent = finalText(k); bump(k); mood(null); };
+  const firstK = sc.firstStep === 3 ? sc.cheapK : sc.dearK, secondK = firstK === sc.cheapK ? sc.dearK : sc.cheapK;
+  const secondStep = sc.firstStep === 3 ? 4 : 3;
+  if (sc.T2 > sc.T1) {
+    show(sc.S[2]);
+    land(sc.firstStep, firstK, sc.T1);
+    $("caption").textContent = `${SHOP[firstK]} is fixed, the other shop is next…`;
+    await sleep(Math.max(0, sc.T2 * 1000 - (now() - t0)));
+    show(sc.S[3]);
+    land(secondStep, secondK, sc.T2);
+  } else {
+    show(sc.S[3]);
+    land(sc.firstStep, firstK, sc.T1); land(secondStep, secondK, sc.T2);
+  }
   stopClock();
-  $("clock").textContent = "2.00";
+  $("clock").textContent = sc.T2.toFixed(2);
   $("clockBox").classList.add("win");
   $("clockLbl").textContent = "Fixed in";
   $("brain").classList.remove("firing");
   $("win").hidden = false;
-  $("winTitle").textContent = "Fixed in 2 seconds!";
-  $("winText").textContent = "The prices are back together, and Snapback earned 617.7 test dollars. This was a replay of real fix #37.";
+  $("winTitle").textContent = `Fixed in ${sc.T2} seconds!`;
+  $("winText").textContent = `The prices are back together, and Snapback earned ${r.realisedProfitUsd.toFixed(1)} test dollars. This was a replay of real fix #${r.runId}.`;
   $("caption").textContent = "Back together. Snappy is happy!";
-  guide('<strong>Ta-da! Fixed in 2 seconds.</strong> Want to make your own? Open the <strong>Do it for real</strong> tab.');
-  $("demoBtn").textContent = "Play it again";
+  mood("cheer"); confetti();
+  guide(`<strong>Ta-da! Fixed in ${sc.T2} seconds.</strong> Press <strong>Play it again</strong> for a different one, or open <strong>Do it for real</strong> to make your own.`);
+  $("demoBtn").textContent = "Play it again (new one)";
   await sleep(3500);
+  mood(null);
   demoing = false; tracing = false;
   refreshButtons();
 }

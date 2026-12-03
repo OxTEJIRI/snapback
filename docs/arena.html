@@ -44,8 +44,8 @@
 <path id="bandOuter" d="M 20 55 Q 50 60 80 55" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
 <path id="bandInner" d="M 20 55 Q 50 60 80 55" fill="none" stroke="#B8F236" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
 </svg>
-<div class="face" id="face" aria-hidden="true"><span></span><span></span></div>
-<div class="brain" id="brain"><div class="box"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 L4 14 h7 l-1 8 9-12 h-7 z" fill="#FFD23F" stroke="#121212" stroke-width="2" stroke-linejoin="round"></path></svg></div><span class="lbl">Snapback's brain</span></div>
+<div class="face" id="face" aria-hidden="true"><span><i></i></span><span><i></i></span></div>
+<div class="brain" id="brain"><div class="box"><svg class="brain-ico" width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6 C13 2.5 8 3.5 7 8 C3.5 9 2.5 13.5 5 15.5 C2.5 18 3.5 22 7 22.5 C8 27 13 28 16 25.5 Z" fill="#FF9EC7" stroke="#121212" stroke-width="2" stroke-linejoin="round"></path><path d="M16 6 C19 2.5 24 3.5 25 8 C28.5 9 29.5 13.5 27 15.5 C29.5 18 28.5 22 25 22.5 C24 27 19 28 16 25.5 Z" fill="#FF9EC7" stroke="#121212" stroke-width="2" stroke-linejoin="round"></path><path d="M10 11 q3 2 4.5 -1 M22 11 q-3 2 -4.5 -1 M9 17 q3.5 -2.5 5.5 1 M23 17 q-3.5 -2.5 -5.5 1 M11 22 q2 -1.5 3.5 0 M21 22 q-2 -1.5 -3.5 0" fill="none" stroke="#121212" stroke-width="1.6" stroke-linecap="round"></path></svg><span class="brain-bang" aria-hidden="true">!</span></div><span class="lbl">Snapback's brain</span></div>
 <div class="spark" id="sparkA" aria-hidden="true"></div>
 <div class="spark" id="sparkB" aria-hidden="true"></div>
 <div class="puck l" id="puckBase"><div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 L5 4 H19 L21 9 Z M4 9 V20 H20 V9 M9 20 V14 H15 V20" fill="#FFFFFF" stroke="#121212" stroke-width="1.8" stroke-linejoin="round"></path></svg></div><div class="tagbox"><span class="p" id="priceBase">…</span><span class="t"><span class="shopname">Base shop · </span><span id="tagBase">…</span></span></div></div>
@@ -60,7 +60,8 @@
 </div>
 
 <div class="panel" id="panelDemo" role="tabpanel" aria-labelledby="tabDemo">
-<p>No wallet needed. This replays a real fix from our test runs, step by step, at its real speed.</p>
+<p>No wallet needed. Each press replays a different real fix from our test runs, step by step, at its real speed.</p>
+<p class="demo-story" id="demoStory" hidden></p>
 <button type="button" class="btn btn-lime btn-big" id="demoBtn">Show me!</button>
 <p class="muted" style="font-size: 14px">Liked it? Switch to <strong>Do it for real</strong> to make your own price difference on the live test networks.</p>
 </div>

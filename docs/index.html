@@ -201,6 +201,9 @@
     if (!moving) render();
   });
   document.addEventListener("pointerleave", function () { look = null; if (!moving) render(); });
+  // Phones: stop the page from scrolling when a finger lands on the band or drags it.
+  paths[0].addEventListener("touchstart", function (e) { e.preventDefault(); }, { passive: false });
+  window.addEventListener("touchmove", function (e) { if (dragging) e.preventDefault(); }, { passive: false });
   paths[0].addEventListener("pointerdown", function (e) {
     dragging = true; pulled = 0; svg.classList.add("grabbing");
     try { svg.setPointerCapture(e.pointerId); } catch (x) {}
