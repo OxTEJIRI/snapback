@@ -15,7 +15,7 @@ Cross-chain price gaps, snapped back in about a second. No bot, no server.
 ## Links
 - GitHub: https://github.com/OxTEJIRI/snapback
 - Live site (replay without a wallet): https://thesnapback.vercel.app
-- Demo video: YOUR YOUTUBE LINK (backup: https://x.com/0xTEJIRI/status/2128424651999121421)
+- Demo video: https://www.youtube.com/watch?v=IpEB3wblM-s (also on X: https://x.com/0xTEJIRI/status/2128424651999121421)
 
 ## Description
 

@@ -6,6 +6,7 @@ Snapback keeps one token's price in line across two chains. The same sETH/sUSD m
 
 Built for the **Reactive Omni Buildathon**, track **Every Second Counts**.
 
+- **Demo video (2 min):** https://www.youtube.com/watch?v=IpEB3wblM-s
 - **Live site:** https://thesnapback.vercel.app (watch a demo or open a gap yourself on the [Try it page](https://thesnapback.vercel.app/arena.html))
 - **Results:** [results/STATS.md](results/STATS.md) · [results/RACE.md](results/RACE.md)
 - **Proof transactions:** [deployments/RUN_001.md](deployments/RUN_001.md) · [deployments/LOOP_PROOF.md](deployments/LOOP_PROOF.md)
